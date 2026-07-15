@@ -3,681 +3,1218 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🧪 Banco de Preguntas · Estructuras de Control</title>
+    <title>Pruebas Estructurales - Teoría y Simulacro</title>
     <style>
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
         }
 
         body {
-            background: #f4f7fc;
-            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
-            padding: 2rem 1.5rem;
-            color: #1e293b;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f3ee;
+            color: #1e2b2a;
+            padding: 20px 16px 50px;
         }
 
         .container {
-            max-width: 1100px;
-            width: 100%;
-            background: white;
-            border-radius: 32px;
-            box-shadow: 0 20px 40px -12px rgba(0, 20, 50, 0.25);
-            padding: 2rem 2.2rem;
-            transition: all 0.2s ease;
+            max-width: 1000px;
+            margin: 0 auto;
         }
 
-        h1 {
-            font-size: 2.2rem;
-            font-weight: 600;
-            letter-spacing: -0.3px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            border-bottom: 2px solid #e9edf4;
-            padding-bottom: 0.75rem;
-            margin-bottom: 2rem;
-        }
-
-        h1 small {
-            font-size: 1rem;
-            font-weight: 400;
-            color: #4b5b73;
-            margin-left: auto;
-            background: #eef2f8;
-            padding: 0.3rem 1rem;
-            border-radius: 40px;
-        }
-
-        .question-block {
-            background: #ffffff;
+        /* HEADER */
+        .header {
+            background: linear-gradient(145deg, #0d5b58, #083f3d);
+            color: white;
+            padding: 28px 26px;
             border-radius: 20px;
-            padding: 1.5rem 1.8rem;
-            margin-bottom: 1.8rem;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.05);
-            border: 1px solid #eef2f8;
-            transition: border 0.15s;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 20px rgba(0, 30, 30, 0.2);
         }
 
-        .question-block:hover {
-            border-color: #cdd9e9;
-        }
-
-        .q-header {
-            display: flex;
-            gap: 0.5rem;
-            align-items: baseline;
-            margin-bottom: 0.7rem;
-        }
-
-        .q-number {
+        .header h1 {
+            font-size: 1.9rem;
             font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+
+        .header .sub {
             font-size: 0.95rem;
-            color: #2563eb;
-            background: #e6edfb;
-            padding: 0.1rem 0.75rem;
-            border-radius: 40px;
-            letter-spacing: 0.3px;
-        }
-
-        .q-text {
-            font-size: 1.05rem;
-            font-weight: 500;
-            line-height: 1.5;
-            color: #0f1a2e;
-        }
-
-        .options {
-            margin-top: 0.9rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.4rem;
-        }
-
-        .option {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            font-size: 0.98rem;
-            padding: 0.35rem 0.7rem;
-            border-radius: 12px;
-            background: #fafcff;
-            transition: all 0.2s ease;
-            line-height: 1.5;
-            cursor: pointer;
-            border: 2px solid transparent;
-        }
-
-        .option .letter {
-            font-weight: 600;
-            color: #1e3a6b;
-            min-width: 1.6rem;
-        }
-
-        .option:hover:not(.selected):not(.correct-answer):not(.wrong-answer) {
-            background: #f0f4fe;
-            border-color: #b3c9e6;
-            transform: scale(1.01);
-        }
-
-        .option.selected {
-            border-color: #2563eb;
-            background: #e6edfb;
-        }
-
-        .option.correct-answer {
-            background: #d1f0e3 !important;
-            border: 2px solid #0d9e6c !important;
-            padding-left: 0.8rem;
-        }
-
-        .option.correct-answer .letter {
-            color: #0b5e42;
-        }
-
-        .option.wrong-answer {
-            background: #f8dad7 !important;
-            border: 2px solid #c2413b !important;
-            padding-left: 0.8rem;
-        }
-
-        .option.wrong-answer .letter {
-            color: #b13a33;
-        }
-
-        .option.show-correct {
-            background: #d1f0e3 !important;
-            border: 2px solid #0d9e6c !important;
-            padding-left: 0.8rem;
-        }
-
-        .option.show-correct .letter {
-            color: #0b5e42;
+            opacity: 0.85;
         }
 
         .badge {
             display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px 16px;
+            border-radius: 40px;
             font-size: 0.7rem;
             font-weight: 600;
-            padding: 0.15rem 0.65rem;
-            border-radius: 30px;
-            margin-left: 0.5rem;
-            letter-spacing: 0.2px;
-            animation: popIn 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
         }
 
-        @keyframes popIn {
-            0% {
-                transform: scale(0.5);
-                opacity: 0;
-            }
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
+        /* SECCIÓN DE TEORÍA */
+        .theory-section {
+            margin-bottom: 32px;
         }
 
-        .badge.result-correct {
-            background: #0d9e6c;
-            color: white;
+        .theory-section h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0d4a47;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .badge.result-wrong {
-            background: #c2413b;
-            color: white;
+        .theory-section h2 small {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: #6b7a74;
         }
 
-        .badge {
+        .theory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .theory-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px 20px 16px;
+            border-top: 5px solid #0d5b58;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid #ddd8cc;
+            border-top-width: 5px;
+        }
+
+        .theory-card h3 {
+            font-size: 1.05rem;
+            color: #0d4a47;
+            margin-bottom: 8px;
+        }
+
+        .theory-card .formula {
+            background: #f0ede7;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 8px 0 10px;
+            text-align: center;
+            color: #1a3d3a;
+        }
+
+        .theory-card p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #3d4d49;
+            margin-bottom: 6px;
+        }
+
+        .theory-card .example {
+            background: #f9f7f2;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            border-left: 3px solid #d4932b;
+            margin-top: 8px;
+            color: #2d3d3a;
+        }
+
+        .theory-card .example code {
+            background: #e8e4db;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .highlight-box {
+            background: #f0f8f6;
+            border: 1px solid #b8d5cf;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 16px 0 8px;
+        }
+
+        .highlight-box h4 {
+            color: #0d5b58;
+            margin-bottom: 6px;
+        }
+
+        .highlight-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .highlight-box ul li {
+            padding: 4px 0;
+            font-size: 0.9rem;
+        }
+
+        .highlight-box ul li::before {
+            content: "▸ ";
+            color: #d4932b;
+            font-weight: 700;
+        }
+
+        /* SIMULACRO */
+        .quiz-section {
+            background: white;
+            border-radius: 20px;
+            padding: 24px 26px 26px;
+            border: 1px solid #ddd8cc;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .quiz-section h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0d4a47;
+            margin-bottom: 4px;
+        }
+
+        .quiz-section .subtitle {
+            color: #6b7a74;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .question-card {
+            padding: 16px 0;
+            border-bottom: 1px solid #e8e4db;
+        }
+
+        .question-card:last-child {
+            border-bottom: none;
+        }
+
+        .question-card .q-text {
+            font-weight: 600;
+            font-size: 0.98rem;
+            margin-bottom: 10px;
+        }
+
+        .question-card .options {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding-left: 4px;
+        }
+
+        .question-card .option {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.1s;
+            font-size: 0.9rem;
+        }
+
+        .question-card .option:hover:not(.disabled) {
+            background: #f0ede7;
+        }
+
+        .question-card .option .letter {
+            font-weight: 700;
+            color: #2f6a64;
+            min-width: 20px;
+        }
+
+        .question-card .option.selected-correct {
+            background: #e2f3e8;
+        }
+
+        .question-card .option.selected-correct .letter {
+            color: #0f572a;
+        }
+
+        .question-card .option.selected-wrong {
+            background: #f7e0e0;
+        }
+
+        .question-card .option.selected-wrong .letter {
+            color: #a33232;
+        }
+
+        .question-card .option.reveal-correct {
+            background: #e2f3e8;
+        }
+
+        .question-card .option.reveal-correct .letter {
+            color: #0f572a;
+        }
+
+        .question-card .option.dimmed {
+            opacity: 0.5;
+        }
+
+        .question-card .option.disabled {
+            cursor: default;
+        }
+
+        .question-card .feedback {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            padding: 8px 14px;
+            border-radius: 8px;
             display: none;
         }
 
-        .option.correct-answer .badge,
-        .option.wrong-answer .badge,
-        .option.show-correct .badge {
-            display: inline-block;
+        .question-card .feedback.show {
+            display: block;
         }
 
-        .answer-key {
-            margin-top: 2.5rem;
-            background: #f0f4fe;
-            padding: 1.8rem 2rem;
-            border-radius: 28px;
-            border: 1px solid #dce5f2;
+        .question-card .feedback.correct {
+            background: #e2f3e8;
+            color: #0f572a;
+            border-left: 4px solid #1f7b3a;
         }
 
-        .answer-key h2 {
-            font-size: 1.35rem;
-            font-weight: 600;
+        .question-card .feedback.wrong {
+            background: #f7e0e0;
+            color: #7a2a2a;
+            border-left: 4px solid #b13e3e;
+        }
+
+        .question-card .feedback .explanation {
+            margin-top: 4px;
+            color: #3d4d49;
+        }
+
+        .quiz-actions {
             display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 0.8rem;
+            gap: 14px;
+            margin-top: 20px;
+            flex-wrap: wrap;
         }
 
-        .answer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-            gap: 0.5rem 0.8rem;
-        }
-
-        .answer-item {
-            background: white;
-            border-radius: 60px;
-            padding: 0.2rem 0.8rem 0.2rem 1rem;
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-            border: 1px solid #e2e9f3;
-        }
-
-        .answer-item strong {
-            color: #1d4ed8;
-            min-width: 1.8rem;
-        }
-
-        .footnote {
-            margin-top: 2rem;
-            font-size: 0.9rem;
-            background: #f8faff;
-            border-radius: 40px;
-            padding: 0.6rem 1.8rem;
-            display: inline-block;
-            border: 1px solid #dde5f0;
-            color: #2d405b;
-        }
-
-        .reset-btn {
-            margin-top: 1rem;
-            padding: 0.6rem 2rem;
-            background: #2563eb;
-            color: white;
+        .btn {
+            padding: 10px 28px;
             border: none;
             border-radius: 40px;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-weight: 500;
-        }
-
-        .reset-btn:hover {
-            background: #1d4ed8;
-            transform: scale(1.03);
-        }
-
-        .reset-btn:active {
-            transform: scale(0.97);
-        }
-
-        .reset-container {
-            text-align: center;
-        }
-
-        .stats {
-            margin-top: 1rem;
-            padding: 0.8rem 1.5rem;
-            background: #f8faff;
-            border-radius: 40px;
-            display: inline-flex;
-            gap: 2rem;
-            border: 1px solid #dde5f0;
-        }
-
-        .stats span {
             font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.15s;
         }
 
-        .stats .correct-count {
-            color: #0d9e6c;
+        .btn-primary {
+            background: #0d5b58;
+            color: white;
         }
 
-        .stats .wrong-count {
-            color: #c2413b;
+        .btn-primary:hover {
+            background: #0a4a47;
+            transform: translateY(-1px);
         }
 
-        .stats .pending-count {
-            color: #2563eb;
+        .btn-secondary {
+            background: #e8e4db;
+            color: #2d3d3a;
         }
 
-        @media (max-width: 680px) {
-            body { padding: 1rem 0.8rem; }
-            .container { padding: 1.2rem 1rem; }
-            .q-text { font-size: 0.98rem; }
-            .option { font-size: 0.92rem; }
-            .answer-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
-            .stats { flex-direction: column; gap: 0.3rem; align-items: center; }
+        .btn-secondary:hover {
+            background: #dbd6cb;
+        }
+
+        .btn-success {
+            background: #1f7b3a;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #16662f;
+        }
+
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 20px;
+            border-radius: 12px;
+            background: #f0f8f6;
+            border: 1px solid #b8d5cf;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .result-box .score {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0d4a47;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6b7a74;
+            border-top: 1px solid #ddd8cc;
+            padding-top: 24px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.4rem;
+            }
+            .theory-grid {
+                grid-template-columns: 1fr;
+            }
+            .quiz-section {
+                padding: 16px 14px;
+            }
         }
     </style>
 </head>
 <body>
-<div class="container">
-
-    <h1>
-        ⚙️ Control & cobertura
-        <small>120 preguntas · alta dificultad</small>
-    </h1>
-
-    <div id="questions-container"></div>
-
-    <div class="reset-container">
-        <button class="reset-btn" onclick="resetSelections()">🔄 Reiniciar selecciones</button>
-        <div class="stats" id="stats">
-            <span>✅ Correctas: <span class="correct-count" id="correctCount">0</span></span>
-            <span>❌ Incorrectas: <span class="wrong-count" id="wrongCount">0</span></span>
-            <span>⏳ Pendientes: <span class="pending-count" id="pendingCount">120</span></span>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="badge">📘 UNTELS · Pruebas Estructurales</div>
+            <h1>Teoría de Caja Blanca + Simulacro</h1>
+            <div class="sub">Conceptos clave, ejemplos prácticos y 5 preguntas tipo examen para poner a prueba tu conocimiento</div>
         </div>
-    </div>
 
-    <div class="answer-key">
-        <h2>🔑 Clave de respuestas (A–D)</h2>
-        <div class="answer-grid" id="answer-grid"></div>
-        <div style="margin-top: 0.8rem; font-size: 0.9rem; color: #2b405e;">
-            <span style="background: #d1f0e3; padding: 0.1rem 0.8rem; border-radius: 40px; border: 2px solid #0d9e6c;">✔ Verde = Correcta</span>
-            <span style="background: #f8dad7; padding: 0.1rem 0.8rem; border-radius: 40px; margin-left: 0.5rem; border: 2px solid #c2413b;">✖ Rojo = Incorrecta</span>
+        <!-- SECCIÓN TEORÍA -->
+        <div class="theory-section">
+            <h2>📚 Resumen de Conceptos <small>basado en las diapositivas</small></h2>
+
+            <div class="theory-grid">
+                <!-- Cobertura de Sentencia -->
+                <div class="theory-card">
+                    <h3>📊 Cobertura de Sentencia (C₀)</h3>
+                    <p>Evalúa qué porcentaje de instrucciones (nodos) se han ejecutado al menos una vez.</p>
+                    <div class="formula">C₀ = (Sentencias ejecutadas / Total sentencias) × 100%</div>
+                    <p><strong>Objetivo:</strong> Detectar "código muerto" (instrucciones que nunca se ejecutan).</p>
+                    <div class="example">
+                        <strong>💡 Ejemplo:</strong><br>
+                        <code>if (monto > 100) { if (monto > 500) return monto*0.80; return monto*0.90; } return monto;</code><br>
+                        Con 2 casos de prueba (monto=600 y monto=200) cubres todas las líneas.
+                    </div>
+                </div>
+
+                <!-- Cobertura de Decisión -->
+                <div class="theory-card" style="border-top-color: #d4932b;">
+                    <h3>🔀 Cobertura de Decisión (C₁)</h3>
+                    <p>Se centra en las decisiones (aristas del flujo). Cada decisión debe evaluarse en Verdadero y Falso.</p>
+                    <div class="formula">C₁ = (Decisiones ejecutadas / Total decisiones) × 100%</div>
+                    <p><strong>Regla de oro:</strong> 100% C₁ → 100% C₀ (pero no al revés).</p>
+                    <div class="example">
+                        <strong>💡 Ejemplo:</strong><br>
+                        <code>if (a > b) { print "a es mayor" } else { print "b es mayor" }</code><br>
+                        Se necesitan 2 casos: (a=5,b=2) → Verdadero; (a=1,b=3) → Falso.
+                    </div>
+                </div>
+
+                <!-- Cobertura de Camino -->
+                <div class="theory-card" style="border-top-color: #7b4fa8;">
+                    <h3>🔄 Cobertura de Camino</h3>
+                    <p>El criterio más exhaustivo: probar todas las combinaciones de rutas posibles.</p>
+                    <p><strong>Problema:</strong> Los bucles generan explosión combinatoria (cada vuelta es un camino nuevo).</p>
+                    <div class="example">
+                        <strong>💡 Ejemplo:</strong><br>
+                        Dos ifs independientes → 2 × 2 = 4 caminos.<br>
+                        Con un bucle, el número de caminos puede ser infinito.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cobertura de Condición -->
+            <div class="theory-grid" style="margin-top: 0;">
+                <div class="theory-card" style="border-top-color: #c07a2b;">
+                    <h3>🧩 Cobertura de Condición</h3>
+                    <p>Para decisiones con múltiples condiciones atómicas (AND, OR).</p>
+                    <p><strong>Condición Simple:</strong> Cada sub-condición debe ser V y F al menos una vez.</p>
+                    <p><strong>Condición Múltiple:</strong> Todas las combinaciones posibles (2ⁿ casos).</p>
+                    <div class="example">
+                        <strong>💡 Ejemplo:</strong> <code>a > 2 OR b < 6</code><br>
+                        Condición Múltiple requiere 4 casos: (V,F), (V,V), (F,V), (F,F).
+                    </div>
+                </div>
+
+                <div class="theory-card" style="border-top-color: #8b6b4a;">
+                    <h3>⚖️ Ventajas y Desventajas</h3>
+                    <div class="highlight-box" style="margin:0; padding:12px 16px;">
+                        <h4 style="color:#0d5b58;">✅ Ventajas</h4>
+                        <ul>
+                            <li>Detecta código muerto e instrucciones innecesarias.</li>
+                            <li>Ayuda a optimizar rutas lógicas.</li>
+                        </ul>
+                        <h4 style="color:#a33232; margin-top:8px;">❌ Desventajas</h4>
+                        <ul>
+                            <li>No puede detectar funciones o instrucciones faltantes.</li>
+                            <li>Solo evalúa lo que ya está escrito.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </div>
+
+        <!-- SIMULACRO -->
+        <div class="quiz-section" id="quizSection">
+            <h2>📝 Simulacro de Examen</h2>
+            <div class="subtitle">5 preguntas de opción múltiple · Selecciona una respuesta para cada una</div>
+
+            <div id="questionsContainer"></div>
+
+            <div class="quiz-actions">
+                <button class="btn btn-primary" id="checkBtn">✅ Calificar respuestas</button>
+                <button class="btn btn-secondary" id="resetBtn">↻ Reiniciar</button>
+            </div>
+
+            <div class="result-box" id="resultBox">
+                <div class="score" id="scoreDisplay">Calificación: 0/5</div>
+                <div id="resultDetails" style="margin-top:6px; color:#3d4d49;"></div>
+            </div>
+        </div>
+
+        <div class="footer">Basado en presentación UNTELS · Pruebas de Caja Blanca · Flujo de Control</div>
     </div>
 
-    <div class="footnote">
-        ✅ Haz clic en cualquier opción · <span style="color:#0d9e6c;">Verde</span> = Correcta · <span style="color:#c2413b;">Rojo</span> = Incorrecta
-    </div>
-</div>
+    <script>
+        (function() {
+            // ---------- PREGUNTAS DEL SIMULACRO ----------
+            const questions = [{
+                q: "Si un colega te dice que logró un 100% de Cobertura de Decisión en su módulo, tú puedes asegurar inmediatamente que:",
+                options: [
+                    "También logró un 100% de Cobertura de Camino.",
+                    "También logró un 100% de Cobertura de Sentencia.",
+                    "El código no tiene funciones faltantes según los requisitos.",
+                    "El programa está 100% libre de errores lógicos."
+                ],
+                correct: 1,
+                explanation: "Una cobertura de decisión del 100% siempre garantiza una cobertura de sentencia del 100% (pp. 24, 31)."
+            }, {
+                q: "¿Cuál de los siguientes problemas NO puede ser detectado utilizando exclusivamente técnicas de prueba de caja blanca?",
+                options: [
+                    "Un bloque de código innecesario que nunca se llega a ejecutar.",
+                    "Una instrucción if cuya condición falsa jamás se evalúa.",
+                    "Una función obligatoria del sistema que el desarrollador olvidó programar.",
+                    "Un bucle infinito que rompe la lógica interna del componente."
+                ],
+                correct: 2,
+                explanation: "Las técnicas de caja blanca no pueden detectar instrucciones o funciones faltantes (código que no se escribió) (pp. 17, 38)."
+            }, {
+                q: "Imagina que tienes la siguiente condición múltiple en tu código: if (x > 5 AND y < 10):. Para realizar una Cobertura de Condición Múltiple exhaustiva, ¿cuántos casos de prueba deberías diseñar teóricamente?",
+                options: [
+                    "2 casos de prueba.",
+                    "3 casos de prueba.",
+                    "4 casos de prueba.",
+                    "8 casos de prueba."
+                ],
+                correct: 2,
+                explanation: "Para 2 condiciones atómicas, la regla es 2ⁿ = 2² = 4 casos de prueba (p. 35)."
+            }, {
+                q: "En el análisis de flujo de control mediante un grafo dirigido, ¿qué elemento de la estructura del código representan los nodos?",
+                options: [
+                    "La transferencia del flujo de control entre instrucciones.",
+                    "Las decisiones verdaderas y falsas.",
+                    "Las sentencias o secuencias de sentencias ejecutables.",
+                    "Los caminos independientes que van desde la entrada hasta la salida."
+                ],
+                correct: 2,
+                explanation: "Los nodos representan las sentencias o secuencias de sentencias ejecutables (pp. 5, 10)."
+            }, {
+                q: "¿Por qué la Cobertura de Camino (Path Coverage) es la técnica con mayor dificultad y la más propensa a una 'explosión' en el número de casos de prueba?",
+                options: [
+                    "Porque exige probar la lógica de cajas negras externas.",
+                    "Porque cada número posible de vueltas en un bucle genera un camino único nuevo.",
+                    "Porque obliga a que todas las expresiones lógicas den siempre un resultado falso.",
+                    "Porque solo se puede aplicar en fases avanzadas como pruebas de aceptación del usuario."
+                ],
+                correct: 1,
+                explanation: "En la cobertura de camino, cada número de ejecuciones del bucle constituye un camino único, generando una explosión combinatoria (pp. 25, 31)."
+            }];
 
-<script>
-    (function() {
-        // Todas las preguntas con IDs únicos secuenciales (1 a 120)
-        const questions = [
-            // Bloque 1: Preguntas 1-30 (originales con E)
-            { id: 1, text: 'Al realizar el modelado estructural en pruebas de caja blanca mediante un grafo dirigido de flujo de control, ¿cómo se define con precisión el comportamiento de un bloque secuencial de código sin ramificaciones?',
-                options: ['Se consolida unánimemente en una sola arista de transferencia lógica ininterrumpida.', 'Se combinan las múltiples instrucciones directas en un nodo abstracto independiente.', 'Se desglosa en tantos sub-nodos adyacentes como asignaciones de memoria ocurran.', 'Se segmenta en aristas reflexivas para asegurar la persistencia del flujo continuo.', 'Falso: Se eliminan del grafo por no contener bifurcaciones condicionales que evaluar.'],
-                correct: 'B', isFalseE: true },
-            { id: 2, text: '¿Cuál es la implicación técnica exacta al identificar "código muerto" mediante la técnica de Cobertura de Sentencias ($C_{0}$)?',
-                options: ['El porcentaje de cobertura decae inversamente al número de variables globales declaradas.', 'La tasa de ejecución de instrucciones alcanza el límite nominal pero con advertencias de sintaxis.', 'Se vuelve teórica y matemáticamente imposible alcanzar el 100% de la cobertura planificada.', 'El compilador detiene la generación del árbol binario de ejecución debido a la anomalía.', 'Falso: El flujo de control redirige automáticamente las aristas huérfanas hacia el nodo de salida.'],
-                correct: 'C', isFalseE: true },
-            { id: 3, text: '¿Qué diferencia conceptual precisa existe entre la cobertura de decisiones y la cobertura de condiciones complejas?',
-                options: ['La cobertura de decisiones evalúa los nodos combinados y la de condiciones las aristas flotantes.', 'La cobertura de decisiones mide el resultado global de la bifurcación y la de condiciones evalúa de forma individual cada predicado lógico subyacente.', 'La cobertura de decisiones requiere una matriz exponencial de casos y la de condiciones una lineal.', 'La cobertura de decisiones se aplica a bucles "for" y la de condiciones únicamente a cláusulas "if".', 'Falso: Son el mismo concepto técnico, variando únicamente su denominación según el lenguaje.'],
-                correct: 'B', isFalseE: true },
-            { id: 4, text: 'Al analizar un segmento de código con múltiples bifurcaciones anidadas, ¿cuál es la relación métrica de inclusión rigurosa entre las coberturas $C_{0}$ y $C_{1}$?',
-                options: ['Un nivel de cobertura $C_{0}$ al 100% asegura matemáticamente una cobertura $C_{1}$ al 100%.', 'Un nivel de cobertura $C_{1}$ al 100% garantiza de forma irrefutable una cobertura $C_{0}$ al 100%.', 'Ambas coberturas mantienen coeficientes de correlación asimétricos e independientes del grafo.', 'La cobertura $C_{0}$ subsume a la cobertura $C_{1}$ solo si el grafo carece de nodos independientes.', 'Falso: Lograr un $C_{1}$ al 100% reduce el porcentaje de $C_{0}$ a la mitad debido al descarte de ramas.'],
-                correct: 'B', isFalseE: true },
-            { id: 5, text: '¿Cómo define formalmente la ingeniería de software un "camino independiente" en el contexto de la prueba de ruta base?',
-                options: ['Cualquier secuencia que comparta el mismo nodo de entrada y el mismo volumen de variables.', 'Cualquier ruta a través del programa que introduce al menos un nuevo conjunto de sentencias o una arista no recorrida previamente.', 'Una vía lógica que ejecuta exclusivamente instrucciones asíncronas sin retornar valores.', 'Un flujo alternativo que reduce la complejidad algorítmica a una expresión de tipo constante.', 'Falso: Un trayecto aislado que no guarda ninguna relación con el diagrama de flujo de control.'],
-                correct: 'B', isFalseE: true },
-            { id: 6, text: '¿Cuál es el riesgo metodológico intrínseco al aplicar la Cobertura de Caminos (Path Coverage) en un software que implementa bucles con contadores dinámicos?',
-                options: ['La invalidación de las variables de inicialización estáticas de la clase.', 'Una explosión exponencial en el número de casos de prueba requeridos por cada incremento del contador.', 'La mutación del grafo dirigido en una estructura de árbol jerárquico inestable.', 'El incremento descontrolado en los tiempos de compilación de las pruebas unitarias.', 'Falso: La simplificación automática de los caminos lógicos hacia una única ruta lineal de salida.'],
-                correct: 'B', isFalseE: true },
-            { id: 7, text: 'Estructuralmente, ¿cómo se diferencia un bucle anidado de un bucle concatenado en el diagrama de flujo de control?',
-                options: ['El anidado genera nodos flotantes y el concatenado produce aristas cíclicas reversas.', 'El anidado se ubica en el interior del flujo de otro ciclo; el concatenado se posiciona secuencialmente posterior a la finalización del ciclo previo.', 'El anidado anula el flujo condicional y el concatenado multiplica las bifurcaciones lógicas.', 'El anidado opera en tiempo de diseño y el concatenado se genera en tiempo de ejecución.', 'Falso: El concatenado se ejecuta simultáneamente en paralelo y el anidado de forma síncrona.'],
-                correct: 'B', isFalseE: true },
-            { id: 8, text: '¿Qué define con exactitud a un "Bucle No Estructurado" según los fundamentos de la prueba de estructuras de control?',
-                options: ['Un ciclo cuya condición de parada está mal declarada y produce una excepción de desbordamiento.', 'La combinación compleja y desordenada de bucles anidados y concatenados que rompe la linealidad secuencial.', 'Un fragmento de código muerto que el compilador no logra asociar a ninguna clase activa.', 'Una instrucción de repetición que carece de variables de control internas inicializadas.', 'Falso: Un bucle que se ejecuta de manera intermitente dependiendo de la latencia de la red de datos.'],
-                correct: 'B', isFalseE: true },
-            { id: 9, text: '¿Cuál es el objetivo primordial al ejecutar específicamente una "Prueba de Bucle" (Loop Testing)?',
-                options: ['Validar que los arrays dinámicos no alteren el tamaño de almacenamiento físico en el disco.', 'Validar la solidez del ciclo en sus límites lógicos, previniendo inicializaciones erróneas y bucles infinitos.', 'Forzar al sistema operativo a optimizar el uso de los hilos de procesamiento del procesador.', 'Reducir la complejidad ciclomática del componente de software a un valor igual a cero.', 'Falso: Asegurar que la interfaz gráfica no sufra parpadeos visuales al renderizar los datos.'],
-                correct: 'B', isFalseE: true },
-            { id: 10, text: 'Al calcular métricas estructurales, si un algoritmo incrementa su número de aristas manteniendo constantes sus nodos, ¿qué ocurre con su Complejidad Ciclomática?',
-                options: ['Disminuye proporcionalmente al cuadrado de las aristas añadidas al flujo.', 'Se incrementa de manera directa, reflejando una mayor cantidad de caminos independientes.', 'Permanece inalterada por depender exclusivamente de las variables lógicas globales.', 'Se estabiliza en un valor neutro al requerir la adición forzada de nuevos nodos.', 'Falso: Se reduce a un valor negativo, simplificando radicalmente el diseño de las pruebas.'],
-                correct: 'B', isFalseE: true },
-            { id: 11, text: '¿Qué limitación crítica comparte la Cobertura de Sentencia con la Cobertura de Decisión en el testing de caja blanca?',
-                options: ['La alta propensión a generar falsos positivos en las pruebas de estrés de hardware.', 'La incapacidad absoluta para detectar instrucciones faltantes exigidas por la especificación.', 'La obligación de recompilar el código fuente tras la ejecución de cada caso de prueba individual.', 'El requerimiento Mandatorio de evaluar únicamente funciones declaradas como asíncronas.', 'Falso: La imposibilidad intrínseca de calcular sus métricas mediante ecuaciones matemáticas.'],
-                correct: 'B', isFalseE: true },
-            { id: 12, text: 'La Cobertura de Rama (Branch Coverage) se enfoca estrictamente en:',
-                options: ['La revisión gramatical de los comentarios insertados por el equipo de ingeniería.', 'La verificación de que cada arista o sucursal del diagrama sea transitada al menos una vez.', 'El monitoreo del consumo de memoria en las asignaciones lógicas del bloque principal.', 'El conteo lineal de las instrucciones que arrojan excepciones en tiempo de ejecución.', 'Falso: El análisis de las interfaces externas que conectan al sistema con bases de datos.'],
-                correct: 'B', isFalseE: true },
-            { id: 13, text: '¿Cuál es la definición formal de "Cobertura de Camino" según los criterios de salida de pruebas estructurales?',
-                options: ['El porcentaje de funciones públicas invocadas por módulos externos de control de calidad.', 'El porcentaje de vías únicas recorridas desde el nodo de inicio hasta el nodo de fin del grafo.', 'La tasa de instrucciones ejecutadas con éxito en entornos virtuales de pre-producción.', 'La relación matemática entre el código fuente comentado y las líneas lógicas de ejecución.', 'Falso: La medición exclusiva de los caminos lógicos que resultan en fallos del sistema.'],
-                correct: 'B', isFalseE: true },
-            { id: 14, text: '¿A qué se refiere la "Cobertura de Condición Múltiple Mínima" mencionada en la teoría de pruebas estructurales?',
-                options: ['Al diseño de un único caso de prueba que unifique todos los módulos del software.', 'A un grado intermedio de optimización que busca evaluar combinaciones de condiciones reduciendo el costo exponencial.', 'A la eliminación selectiva de las bifurcaciones condicionales que posean más de dos operadores.', 'Al proceso de pruebas unitarias aplicado únicamente a variables booleanas de tipo estático.', 'Falso: Al descarte sistemático de las pruebas de caja blanca para priorizar las de caja negra.'],
-                correct: 'B', isFalseE: true },
-            { id: 15, text: '¿Qué supuesto metodológico asume el testing de caja blanca al centrarse en la estructura del código?',
-                options: ['Que el software carece por completo de errores de diseño en sus requerimientos de negocio.', 'Que conocer la implementación exacta permite diseñar pruebas de mayor precisión lógica interna.', 'Que la validación del rendimiento del procesador es superior a la validación de las sentencias.', 'Que la automatización total prescinde de la necesidad de estructurar casos de prueba formales.', 'Falso: Que el usuario final operará la aplicación visualizando directamente el código fuente.'],
-                correct: 'B', isFalseE: true },
-            { id: 16, text: 'Si un segmento de código posee un condicional simple "if" sin cláusula "else", ¿cuántos casos de prueba se requieren para lograr el 100% de Cobertura de Sentencia y Decisión respectivamente?',
-                options: ['Dos casos para sentencia y un único caso controlado para decisión.', 'Un caso para sentencia (evaluación verdadera) y dos casos para decisión (verdadera y falsa).', 'Tres casos combinados para sentencia y cero casos específicos para decisión.', 'Dos casos para ambos criterios sin importar la evaluación lógica del predicado.', 'Falso: Cero casos, ya que la ausencia de "else" invalida la existencia de una arista alternativa.'],
-                correct: 'B', isFalseE: true },
-            { id: 17, text: 'Al realizar pruebas sobre un método que calcula descuentos condicionales anidados, ¿qué ocurre si combinamos dos rutas que cubren diferentes aristas del grafo?',
-                options: ['Se duplica el volumen de código muerto detectado por el compilador del entorno.', 'Se incrementa el porcentaje acumulado de cobertura de ramas hacia el objetivo del 100%.', 'El grafo de flujo de control colapsa debido a la superposición de flujos de datos asíncronos.', 'Se reduce la necesidad de calcular la complejidad ciclomática del componente bajo análisis.', 'Falso: Los casos de prueba se anulan mutuamente, reiniciando la métrica de cobertura a cero.'],
-                correct: 'B', isFalseE: true },
-            { id: 18, text: '¿Por qué la Cobertura de Caminos se considera la técnica estructural más exhaustiva en comparación con $C_{0}$ y $C_{1}$?',
-                options: ['Porque analiza la interfaz del software bajo estándares internacionales de usabilidad.', 'Porque asegura la validación de cada combinación secuencial posible de instrucciones de principio a fin.', 'Debido a que prescinde del uso de grafos dirigidos, simplificando la captura de errores lógicos.', 'Porque garantiza la detección inmediata de errores de desbordamiento de memoria caché.', 'Falso: Porque es la única técnica que no requiere la ejecución del código fuente del programa.'],
-                correct: 'B', isFalseE: true },
-            { id: 19, text: 'En el contexto del Basis Path Testing, ¿qué representa el "conjunto base de caminos"?',
-                options: ['El número mínimo de líneas de código requeridas para que el programa compile sin advertencias.', 'Un grupo linealmente independiente de rutas que permite estructurar los casos de prueba necesarios para la máxima cobertura.', 'La lista completa de variables locales que interactúan con las funciones de entrada y salida.', 'El conjunto de servidores de bases de datos que soportan la ejecución del software en producción.', 'Falso: El total de errores de software detectados durante la fase inicial de desarrollo.'],
-                correct: 'B', isFalseE: true },
-            { id: 20, text: '¿Cuál es el impacto de un nodo con múltiples instrucciones lógicas que se ejecutan obligatoriamente de forma secuencial?',
-                options: ['Divide el grafo de flujo de control en múltiples sub-grafos independientes y aislados.', 'Se consolida válidamente en un único nodo independiente dentro del diagrama de flujo.', 'Duplica artificialmente el valor final obtenido de la complejidad ciclomática del sistema.', 'Obliga a la inclusión de aristas ficticias para simular la transferencia interna de control.', 'Falso: Bloquea la ejecución de las pruebas unitarias por exceso de densidad de instrucciones.'],
-                correct: 'B', isFalseE: true },
-            { id: 21, text: 'La métrica de Cobertura de Sentencia se expresa formalmente como:',
-                options: ['El producto de las sentencias muertas por el total de casos de prueba divididos por cien.', 'La relación porcentual entre el número de sentencias ejecutadas y el número total de sentencias existentes.', 'El coeficiente resultante de restar las aristas lógicas del total de nodos del diagrama de control.', 'El volumen de memoria consumido por las instrucciones ejecutadas en el entorno local.', 'Falso: La sumatoria de las líneas de código comentadas dividida entre las líneas activas.'],
-                correct: 'B', isFalseE: true },
-            { id: 22, text: '¿Qué limitación lógica presenta la Cobertura de Decisión ($C_{1}$) ante operadores lógicos cortocircuitados (como && o ||)?',
-                options: ['Puede dar una falsa sensación de suficiencia al evaluar el resultado global de la decisión sin ejercitar cada subcondición interna de forma exhaustiva.', 'Incrementa el tamaño físico del grafo dirigido de manera automática y exponencial.', 'Provoca que el compilador ignore las sentencias condicionales posteriores al operador.', 'Exige que el programador reescriba el algoritmo utilizando estructuras de tipo "switch-case".', 'Falso: Cancela de forma permanente el cálculo de la cobertura de sentencias adyacentes.'],
-                correct: 'A', isFalseE: true },
-            { id: 23, text: '¿Cuál es una característica fundamental de las Pruebas Estructurales en comparación con las Pruebas Funcionales?',
-                options: ['Se diseñan sin tener acceso al código fuente del sistema bajo análisis.', 'Se fundamentan estrictamente en la estructura lógica interna del código fuente del software.', 'Evalúan prioritariamente el cumplimiento de las expectativas comerciales del cliente final.', 'Operan exclusivamente en la capa de presentación de las aplicaciones web y móviles.', 'Falso: Se ejecutan de manera manual por usuarios que desconocen la arquitectura del sistema.'],
-                correct: 'B', isFalseE: true },
-            { id: 24, text: 'En un grafo de control, si una instrucción condicional permite dos direcciones lógicas y una de ellas contiene un bucle, ¿qué ocurre con el diseño de casos de prueba para Cobertura de Camino?',
-                options: ['Se simplifica al requerir únicamente la evaluación de la ruta que omite el bucle por completo.', 'Se expande al requerir casos para la omisión del bucle y para cada escenario de iteración interna del ciclo.', 'Se congela debido a la imposibilidad de modelar bucles mediante grafos dirigidos tradicionales.', 'Exige la transformación del bucle en una estructura secuencial libre de aristas de retorno.', 'Falso: Reduce de forma permanente la cobertura de decisiones del módulo a un porcentaje nulo.'],
-                correct: 'B', isFalseE: true },
-            { id: 25, text: 'Al analizar un algoritmo de control, ¿a qué puede aplicarse con éxito el análisis estructural de cobertura de sentencias además de a programas completos?',
-                options: ['Exclusivamente al hardware del servidor web donde se aloja la aplicación de base de datos.', 'A componentes discretos como módulos individuales, clases específicas o elementos integrados de un menú.', 'Únicamente a la documentación técnica escrita en formato de especificación de requisitos.', 'A los perfiles de acceso y contraseñas cifradas de los usuarios administradores del sistema.', 'Falso: A los cables de red y conexiones físicas que interconectan a los centros de datos.'],
-                correct: 'B', isFalseE: true },
-            { id: 26, text: '¿Por qué la detección de instrucciones faltantes es considerada una desventaja insalvable de las técnicas de caja blanca?',
-                options: ['Porque los grafos de control incrementan su tamaño ante la ausencia fortuita de código lógico.', 'Porque estas técnicas validan únicamente el código que sí está escrito, siendo incapaces de evaluar lo que se omitió en la implementación.', 'Debido a que las herramientas de automatización exigen que el código fuente carezca de errores de sintaxis.', 'Porque la cobertura de caminos asume que todas las especificaciones de negocio son simétricas.', 'Falso: Porque las instrucciones faltantes aceleran artificialmente la velocidad de las pruebas de caja negra.'],
-                correct: 'B', isFalseE: true },
-            { id: 27, text: '¿Qué fenómeno describe la "explosión de casos de prueba" en el testing estructural?',
-                options: ['El fallo simultáneo de todos los servidores de pruebas unitarias por problemas de suministro eléctrico.', 'El crecimiento desmesurado de combinaciones de rutas provocado por la presencia de ciclos o bucles interdependientes.', 'La duplicación de líneas de comentarios dentro del archivo fuente del proyecto de software.', 'El rechazo del repositorio de código ante la subida masiva de scripts de automatización de pruebas.', 'Falso: La reducción drástica de los escenarios de prueba necesarios para validar un algoritmo complejo.'],
-                correct: 'B', isFalseE: true },
-            { id: 28, text: 'En la ingeniería de calidad de software, el término "Code Coverage" se traduce conceptualmente como:',
-                options: ['La protección del código fuente contra ataques informáticos de inyección de scripts externos.', 'El porcentaje de estructura interna que ha sido ejercitado por un conjunto de pruebas seleccionado.', 'El proceso de encriptación de algoritmos lógicos para evitar el plagio de propiedad intelectual.', 'El almacenamiento de respaldo de los archivos del proyecto en múltiples servidores en la nube.', 'Falso: La velocidad con la que un desarrollador escribe líneas de código por jornada laboral.'],
-                correct: 'B', isFalseE: true },
-            { id: 29, text: 'Si evaluamos un fragmento de código con una cobertura de decisión calculada en el 90%, ¿qué se infiere técnicamente sobre el grafo de control?',
-                options: ['Que el 10% de las variables locales fueron eliminadas por el compilador para optimizar memoria.', 'Que existe al menos una arista o bifurcación lógica que no ha sido transitada por los casos de prueba ejecutados.', 'Que el software presenta un error crítico que impide su despliegue seguro en entornos de producción.', 'Que la complejidad ciclomática del componente ha superado los límites tolerables de mantenibilidad.', 'Falso: Que el 100% de las sentencias (nodos) han sido cubiertas de forma colateral y automática.'],
-                correct: 'B', isFalseE: true },
-            { id: 30, text: '¿Cuál es el rol fundamental de las aristas en la transferencia del flujo de control dentro de un grafo estructurado?',
-                options: ['Almacenar temporalmente los valores numéricos resultantes de las operaciones matemáticas.', 'Conectar de forma dirigida la secuencia lógica de ejecución entre las diferentes sentencias del programa.', 'Bloquear el acceso de funciones externas a las variables declaradas como privadas dentro de la clase.', 'Generar alertas automáticas cuando el tamaño de las líneas de código supera los estándares fijados.', 'Falso: Reemplazar las sentencias condicionales para simplificar la lectura del código fuente.'],
-                correct: 'B', isFalseE: true },
+            const container = document.getElementById('questionsContainer');
+            const resultBox = document.getElementById('resultBox');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const resultDetails = document.getElementById('resultDetails');
 
-            // Bloque 2: Preguntas 31-80 (50 preguntas de caja blanca)
-            { id: 31, text: 'Las pruebas estructurales son comúnmente conocidas como:', options: ['Pruebas de caja negra', 'Pruebas de aceptación', 'Pruebas de caja blanca', 'Pruebas funcionales'], correct: 'C' },
-            { id: 32, text: '¿Desde qué perspectiva se realizan las pruebas de caja blanca?', options: ['Del usuario final', 'Del desarrollador', 'Del cliente comercial', 'Del administrador de sistemas'], correct: 'B' },
-            { id: 33, text: '¿En qué se centra el diseño de los casos de prueba en las pruebas estructurales?', options: ['En los requerimientos de la interfaz de usuario', 'En el comportamiento interno y la estructura del programa', 'En los tiempos de respuesta del servidor', 'En la documentación técnica del sistema'], correct: 'B' },
-            { id: 34, text: 'Al examinar la lógica interna mediante caja blanca, ¿qué aspecto NO se considera prioritario en esta técnica?', options: ['La ejecución de sentencias', 'Las condiciones verdaderas y falsas', 'Los aspectos de rendimiento', 'Los caminos del flujo de control'], correct: 'C' },
-            { id: 35, text: '¿Cuál es el objetivo mínimo general de la técnica de caja blanca respecto a las sentencias?', options: ['Ejecutar el 50% de las sentencias del código', 'Que se ejecuten al menos una vez todas las sentencias del programa', 'Probar el programa solo con datos inválidos', 'Validar que el código no tenga comentarios'], correct: 'B' },
-            { id: 36, text: '¿Por qué suele ser impracticable realizar una prueba exhaustiva en un software real?', options: ['Porque no existen herramientas automatizadas', 'Por la imposibilidad de probar todos los caminos de un programa', 'Porque los desarrolladores no conocen la estructura', 'Porque el código cambia cada segundo'], correct: 'B' },
-            { id: 37, text: '¿Cuál de los siguientes NO es un criterio o técnica de caja blanca mencionado en la presentación?', options: ['Prueba de ruta de base', 'Prueba de bucle', 'Prueba de caja negra aleatoria', 'Pruebas de flujo de control'], correct: 'C' },
-            { id: 38, text: '¿Qué define exactamente al "Flujo de Control"?', options: ['El orden de asignación de memoria ram', 'La secuencia de eventos (caminos) en la ejecución a través de un componente', 'El protocolo de comunicación entre el cliente y el servidor', 'La jerarquía de clases en la base de datos'], correct: 'B' },
-            { id: 39, text: 'En un diagrama de flujo de control, ¿cómo se representa la estructura del código?', options: ['Como una tabla relacional', 'Como un árbol binario balanceado', 'Como un grafo dirigido', 'Como una lista enlazada simple'], correct: 'C' },
-            { id: 40, text: '¿Qué representan los "Nodos" dentro de un grafo de flujo de control?', options: ['Las transferencias de datos externas', 'Las sentencias o secuencias de sentencias', 'Las variables globales no inicializadas', 'Las conexiones de red inalámbrica'], correct: 'B' },
-            { id: 41, text: '¿Qué representan las "Aristas" en el grafo dirigido?', options: ['Los bloques de código muerto', 'La transferencia del flujo de control', 'Los errores de sintaxis del compilador', 'Las funciones recursivas'], correct: 'B' },
-            { id: 42, text: '¿Cuál es uno de los principales resultados o beneficios de utilizar diagramas de flujo de control?', options: ['Reducir el tamaño físico del archivo ejecutable', 'La visión del conjunto del código de programa y detección de anomalías', 'Eliminar la necesidad de escribir documentación', 'Mejorar la velocidad de descarga del software'], correct: 'B' },
-            { id: 43, text: '¿Cuál es la dificultad asociada a la técnica de Cobertura de Sentencia en comparación con las otras técnicas estructurales?', options: ['Muy Alta', 'Media', 'Alta', 'Baja'], correct: 'D' },
-            { id: 44, text: '¿Qué evalúa específicamente la técnica de Cobertura de Decisión?', options: ['Los nodos aislados', 'Las ramas o aristas del flujo de control', 'Únicamente los bucles anidados', 'Las variables matemáticas del programa'], correct: 'B' },
-            { id: 45, text: '¿Qué tipo de cantidad de casos de prueba genera la Cobertura de Camino en estructuras complejas?', options: ['Pocos casos', 'Cantidad moderada', 'Exponencial o muy alta', 'Cero casos'], correct: 'C' },
-            { id: 46, text: '¿Cómo se define el porcentaje de Cobertura de Sentencia?', options: ['Porcentaje de variables locales utilizadas', 'Porcentaje de sentencias ejecutables practicadas por los casos de prueba', 'Porcentaje de funciones declaradas públicas', 'Porcentaje de comentarios revisados por el líder técnico'], correct: 'B' },
-            { id: 47, text: 'Además de los programas completos, ¿a qué otros elementos se puede aplicar la Cobertura de Sentencia?', options: ['Solo al sistema operativo base', 'A módulos, clases, o elementos de un menú', 'Exclusivamente a las bases de datos no relacionales', 'Únicamente a los archivos de configuración de red'], correct: 'B' },
-            { id: 48, text: '¿Cuál es la fórmula correcta para calcular la Cobertura de Sentencia ($C_{0}$)?', options: ['(Número total de sentencias / Número de sentencias ejecutadas) * 100', '(Número de sentencias ejecutadas * Número total de sentencias) / 100', '(Número de sentencias ejecutadas / Número total de sentencias) * 100', '(Número de decisiones / Número total de sentencias) * 100'], correct: 'C' },
-            { id: 49, text: '¿Qué es la cobertura de código en el contexto anglosajón según las diapositivas?', options: ['Code clean', 'Code coverage', 'Code structure', 'Path testing'], correct: 'B' },
-            { id: 50, text: 'Si un programa tiene instrucciones múltiples que solo pueden ejecutarse en una secuencia particular, ¿cómo se combinan en el diagrama?', options: ['Se dividen en múltiples grafos independientes', 'Se ignoran para simplificar el gráfico', 'Se combinan en un nodo independiente', 'Se eliminan por completo del flujo'], correct: 'C' },
-            { id: 51, text: '¿Qué gran beneficio aporta el método de Cobertura de Sentencia?', options: ['Diseña automáticamente la interfaz gráfica', 'Permite detectar el "código muerto" (sentencias que nunca se ejecutan)', 'Corrige las faltas de ortografía en las cadenas de texto', 'Aumenta la memoria RAM disponible del servidor'], correct: 'B' },
-            { id: 52, text: 'Si hay código muerto en el programa, ¿qué ocurre con el porcentaje de cobertura?', options: ['Se duplica automáticamente', 'No se podrá lograr una cobertura del 100%', 'Sube directamente al 100% sin importar las pruebas', 'El programa arroja un error de compilación inmediato'], correct: 'B' },
-            { id: 53, text: '¿Cuál es una desventaja crítica del método de Cobertura de Sentencias?', options: ['Que requiere demasiada capacidad gráfica', 'Que las instrucciones faltantes (código requerido no escrito) no pueden ser detectadas', 'Que obliga al desarrollador a borrar sus comentarios', 'Que es una técnica puramente de caja negra'], correct: 'B' },
-            { id: 54, text: 'En lugar de enfocarse en los nodos, ¿en qué se centra la Cobertura de Decisión?', options: ['En las variables globales', 'En el flujo de control representado por las aristas', 'En la velocidad de procesamiento del procesador', 'En el número de archivos fuente creados'], correct: 'B' },
-            { id: 55, text: 'Para cumplir con la Cobertura de Decisión, ¿cuántas veces debe cubrirse cada arista del diagrama de flujo de control?', options: ['Al menos una vez', 'Exactamente diez veces', 'Únicamente cuando la condición sea falsa', 'No es obligatorio cubrirlas todas'], correct: 'A' },
-            { id: 56, text: '¿Cuál es el propósito o criterio de salida de la prueba de Cobertura de Decisión ($C_{1}$)?', options: ['Validar que el código esté en la nube', 'Lograr la cobertura de un porcentaje específico de todas las decisiones', 'Medir la cantidad de usuarios concurrentes en la aplicación', 'Asegurar que el software no consuma internet'], correct: 'B' },
-            { id: 57, text: '¿Cuál es la fórmula para calcular la Cobertura de Decisión ($C_{1}$)?', options: ['(Número de decisiones ejecutadas / Número total de decisiones) * 100', '(Número total de aristas + Nodos) * 100', '(Número de sentencias / Número de decisiones) * 100', '(Número de caminos / Número total de ramas) * 100'], correct: 'A' },
-            { id: 58, text: '¿Cuál es un sinónimo directo de la Cobertura de Decisión ($C_{1}$)?', options: ['Cobertura de clase', 'Cobertura de rama (Branch Coverage)', 'Cobertura de mutación', 'Cobertura de datos'], correct: 'B' },
-            { id: 59, text: 'Respecto a la relación entre Coberturas, ¿cuál de las siguientes afirmaciones es una Conclusión General verdadera?', options: ['Una cobertura de sentencia del 100% siempre incluye una cobertura de decisión del 100%', 'Una cobertura de decisión del 100% siempre incluye una cobertura de sentencia del 100%', 'Ambas coberturas son totalmente independientes y no se relacionan', 'La cobertura de sentencia es siempre más estricta que la cobertura de decisión'], correct: 'B' },
-            { id: 60, text: '¿Cuál de las siguientes es una desventaja de la Cobertura de Decisión?', options: ['No es suficiente para probar condiciones complejas o bucles de forma extensiva', 'Genera menos casos de prueba que la cobertura de sentencia', 'Es imposible de calcular mediante fórmulas matemáticas', 'Requiere acceso físico al servidor principal de producción'], correct: 'A' },
-            { id: 61, text: '¿En qué se centra la Cobertura de Camino (Path Coverage)?', options: ['En medir cuántos archivos lee el programa', 'En la ejecución de todos los posibles caminos a través de un programa', 'En asegurar la compatibilidad con dispositivos móviles', 'En contar las líneas de código del diseño frontend'], correct: 'B' },
-            { id: 62, text: '¿Qué es un "Camino" según la definición técnica provista?', options: ['Una función que contiene más de 100 líneas de código', 'Una combinación de segmentos de programa (secuencia alternante de nodos y aristas)', 'La ruta de instalación del software en el disco duro', 'El enlace URL para descargar los componentes de desarrollo'], correct: 'B' },
-            { id: 63, text: 'Para la Cobertura de Decisión, basta con pasar una vez por un bucle. ¿Qué requiere la Cobertura de Camino respecto a los bucles?', options: ['Ignorar los bucles por completo', 'Casos de prueba adicionales para diferentes ejecuciones del bucle (cero veces, una vez, etc.)', 'Ejecutar el bucle infinitamente hasta que colapse el sistema', 'Reemplazar el bucle por sentencias condicionales simples'], correct: 'B' },
-            { id: 64, text: '¿Por qué la Cobertura de Camino del 100% solo se puede lograr en programas muy simples?', options: ['Porque los lenguajes de programación modernos la prohíben', 'Porque un solo bucle puede conducir a una explosión de un número indefinido de caminos posibles', 'Debido a que no existen computadoras con pantallas lo suficientemente grandes', 'Porque los desarrolladores pierden el interés rápidamente'], correct: 'B' },
-            { id: 65, text: '¿Cuál es el orden de jerarquía de exhaustividad de las coberturas (de mayor a menor)?', options: ['Sentencia > Decisión > Camino', 'Decisión > Sentencia > Camino', 'Camino > Decisión > Sentencia', 'Sentencia > Camino > Decisión'], correct: 'C' },
-            { id: 66, text: '¿Qué tipo de bucle se define como un ciclo normal ("for", "while") controlado por una condición simple?', options: ['Bucle anidado', 'Bucle simple', 'Bucle concatenado', 'Bucle no estructurado'], correct: 'B' },
-            { id: 67, text: '¿Qué caracteriza a un "Bucle Anidado"?', options: ['Es una serie de bucles colocados uno detrás de otro', 'Es básicamente un bucle que se encuentra dentro de otro bucle', 'Es un ciclo que nunca llega a ejecutarse por error de sintaxis', 'Es un bucle que modifica variables externas de red'], correct: 'B' },
-            { id: 68, text: '¿Cuál es la diferencia estructural clave entre un bucle anidado y uno concatenado?', options: ['El anidado está dentro del bucle; el concatenado está después del bucle', 'El concatenado requiere bases de datos y el anidado no', 'El anidado es de caja negra y el concatenado de caja blanca', 'No existe ninguna diferencia; son sinónimos exactos'], correct: 'A' },
-            { id: 69, text: '¿Qué es un "Bucle No Estructurado"?', options: ['Un ciclo que no usa la palabra clave "for" o "while"', 'La combinación desordenada de bucles anidados y concatenados', 'Un bucle que se ejecuta solo los fines de semana', 'Una función de flecha recursiva mal optimizada'], correct: 'B' },
-            { id: 70, text: '¿Cuál es uno de los objetivos principales de realizar "Pruebas de Bucle"?', options: ['Cambiar el color de los elementos visuales', 'Solucionar el problema de repetición de bucle infinito e identificar problemas de inicialización', 'Reducir la cantidad de líneas de código fuente en un 50%', 'Asegurar que el programa funcione sin conexión eléctrica'], correct: 'B' },
-            { id: 71, text: '¿Qué busca garantizar la Cobertura de Condiciones?', options: ['Que el software se venda bajo términos legales correctos', 'Que cada condición individual en una decisión lógica tome un resultado verdadero y otro falso', 'Que el usuario acepte los términos de privacidad del sistema', 'Que el sistema operativo sea compatible con Windows'], correct: 'B' },
-            { id: 72, text: '¿Cuál de los siguientes grados NO pertenece a la cobertura de condiciones según el texto?', options: ['Cobertura de condición simple', 'Cobertura de condición múltiple', 'Cobertura de condición aleatoria inversa', 'Cobertura de condición múltiple mínima'], correct: 'C' },
-            { id: 73, text: '¿Qué es el "Basis Path Testing" (Prueba de ruta base)?', options: ['Un método para validar la velocidad de carga de un servidor web', 'Un método de prueba de caja blanca donde los casos de prueba se definen según flujos lógicos independientes', 'Un enfoque de caja negra centrado en las pruebas de estrés del hardware', 'Una técnica comercial para vender software libre de fallos técnicos'], correct: 'B' },
-            { id: 74, text: '¿Cuál es el primer paso indispensable para realizar una prueba de ruta básica?', options: ['Compilar el código en lenguaje ensamblador', 'Generar o dibujar el gráfico de flujo de control', 'Subir el archivo del proyecto a un repositorio en la nube', 'Contratar a un equipo externo de control de calidad'], correct: 'B' },
-            { id: 75, text: '¿Qué métrica se calcula en las pruebas de ruta base para determinar el número de caminos independientes?', options: ['Complejidad ciclomática', 'Cohesión y acoplamiento lineal', 'Líneas de código por segundo', 'Densidad de comentarios por clase'], correct: 'A' },
-            { id: 76, text: '¿Para qué sirve encontrar el "conjunto base de caminos"?', options: ['Para eliminar las variables innecesarias del sistema', 'Para poder generar los casos de prueba que ejerciten cada camino independiente', 'Para reducir la complejidad algorítmica de O(n²) a O(1)', 'Para crear de forma automática un manual de usuario interactivo'], correct: 'B' },
-            { id: 77, text: 'En un ejemplo práctico donde combinamos "Ruta 1" y "Ruta 2" para cubrir todas las ramas descubiertas, el objetivo final es:', options: ['Minimizar el uso de memoria RAM', 'Lograr una cobertura de sucursal/rama del 100%', 'Evitar escribir más código en el futuro cercano', 'Cambiar de lenguaje de programación de Python a C++'], correct: 'B' },
-            { id: 78, text: 'Si un gráfico tiene 7 sucursales en total y una única ruta cubre 5 de ellas, ¿cuál es el porcentaje exacto de cobertura de rama obtenido por esa ruta?', options: ['50%', '100%', '71%', '58.33%'], correct: 'C' },
-            { id: 79, text: 'En la diapositiva final de actividades, ¿qué tareas se le solicita realizar al estudiante?', options: ['Instalar una base de datos relacional y crear tres tablas', 'Buscar 2 ejemplos e identificar cuántos casos de prueba de camino, sentencia y decisión se necesitan para el 100% de cobertura', 'Grabar un video explicando la historia del desarrollo de software de caja negra', 'Desarrollar una página web completa utilizando código HTML y CSS exclusivamente'], correct: 'B' },
-            { id: 80, text: '¿Cuál de las siguientes instituciones preparó y distribuyó este material educativo sobre calidad de software en el año 2021?', options: ['Universidad Nacional Mayor de San Marcos', 'Universidad Tecnológica de Lima Sur – UNTELS', 'Universidad Nacional de Ingeniería', 'Pontificia Universidad Católica del Perú'], correct: 'B' },
+            let selected = new Array(questions.length).fill(-1);
+            let answered = new Array(questions.length).fill(false);
 
-            // Bloque 3: Preguntas 81-120 (40 preguntas de mantenibilidad)
-            { id: 81, text: 'Según la definición formal de IEEE (1990) citada en la página 2, ¿qué aspecto no está explícitamente incluido en el concepto de mantenibilidad?', options: ['La transformación orientada a la corrección de fallos en el software (p. 2).', 'La optimización del rendimiento general del componente o sistema (p. 2).', 'El aseguramiento de la alta disponibilidad en el entorno operativo (p. 2).', 'La adaptación ante escenarios o entornos de carácter cambiante (p. 2).'], correct: 'C' },
-            { id: 82, text: 'Durante las pruebas de mantenibilidad, ¿cuál es el objetivo primordial al evaluar la implementación del código fuente?', options: ['Asegurar que el sistema ejecute de manera rápida bajo estrés masivo (p. 3).', 'Verificar que se sigan patrones y no se introduzcan anti patrones (p. 3).', 'Monitorear la integridad y consistencia en las bases de datos (p. 3).', 'Validar de forma automatizada los casos de prueba de regresión (p. 3).'], correct: 'B' },
-            { id: 83, text: 'En las métricas de mantenibilidad (página 4), ¿cuál de los siguientes enunciados se clasifica bajo el criterio de Modularidad?', options: ['Aplicar reglas de programación y optimización del código fuente (p. 4).', 'Garantizar una baja complejidad entre las clases y los módulos (p. 4).', 'Mantener el porciento de código duplicado por debajo del 5% (p. 4).', 'Asignar nombres a las variables consecuentes con su función (p. 4).'], correct: 'B' },
-            { id: 84, text: 'Bajo el criterio de Reusabilidad, ¿qué práctica específica se menciona explícitamente en el listado de métricas?', options: ['Mantener un alto grado de cohesión entre las clases del sistema (p. 4).', 'Garantizar que la densidad de comentarios esté entre 30% y 40% (p. 4).', 'Utilizar sentencias de código que resulten de muy fácil lectura (p. 4).', 'Descomponer el sistema en pequeñas partes de funcionalidades (p. 4).'], correct: 'D' },
-            { id: 85, text: 'De acuerdo con las métricas de Analizabilidad, ¿cuáles son los rangos y límites numéricos exactos establecidos en el documento?', options: ['Código duplicado menor al 10% y comentarios entre el 20% y 50% (p. 4).', 'Código duplicado menor al 5% y comentarios entre el 30% y 40% (p. 4).', 'Código duplicado menor al 5% y comentarios exactamente en el 35% (p. 4).', 'Código duplicado menor al 8% y comentarios entre el 25% y 45% (p. 4).'], correct: 'B' },
-            { id: 86, text: '¿Qué acción concreta define la métrica "RNFM 10" dentro de la categoría de Modificabilidad?', options: ['Mantener disponibles y actualizados los diseños de casos de prueba (p. 4).', 'Asignar nombres a las variables consecuentes con la función que realizan (p. 4).', 'Garantizar que la densidad de comentarios cumpla con los estándares (p. 4).', 'Utilizar excepciones en el código para el manejo adecuado de errores (p. 4).'], correct: 'B' },
-            { id: 87, text: 'Dentro de la categoría de Testabilidad, ¿cuáles son los dos requerimientos explícitamente listados como RNFM 12 y RNFM 13?', options: ['Diseños de prueba actualizados y sentencias de código de fácil lectura (p. 4).', 'Documentación técnica al día y bajo nivel de acoplamiento de diseño (p. 4).', 'Porcentaje de código duplicado controlado y alta cohesión de clases (p. 4).', 'Reglas de programación optimizadas y modularidad estructurada del código (p. 4).'], correct: 'A' },
-            { id: 88, text: 'Según la página 5, ¿cuál es un beneficio económico directo de la correcta gestión de la mantenibilidad desde fases tempranas?', options: ['La eliminación total y absoluta de errores en entornos de producción (p. 5).', 'La reducción de costos y recursos destinados a los cambios en mantenimiento (p. 5).', 'El incremento inmediato en la velocidad de las transacciones financieras (p. 5).', 'La automatización del despliegue en múltiples plataformas tecnológicas (p. 5).'], correct: 'B' },
-            { id: 89, text: '¿Qué premisa establece el documento respecto a la posibilidad de encontrar todos los errores en una aplicación compleja?', options: ['Es completamente viable si se cuenta con herramientas automatizadas avanzadas (p. 6).', 'No es muy probable que se encuentren todos debido a las infinidad de combinaciones (p. 6).', 'Se garantiza su hallazgo mediante la ejecución continua de pruebas de estrés (p. 6).', 'Depende exclusivamente del nivel de experiencia del ingeniero de pruebas senior (p. 6).'], correct: 'B' },
-            { id: 90, text: 'De acuerdo con el texto de la página 6, bajo condiciones normales de uso, ¿qué situaciones se deben probar prioritariamente en confiabilidad?', options: ['Los escenarios de fallos catastróficos del hardware de los servidores (p. 6).', 'Las situaciones más probables bajo condiciones ordinarias de operación (p. 6).', 'Las peticiones simultáneas que sobrepasen el límite de la memoria RAM (p. 6).', 'Los procesos de restauración de bases de datos corruptas por malware (p. 6).'], correct: 'B' },
-            { id: 91, text: '¿Cuál es el enfoque principal de las pruebas de Estrés (Stress) en el ámbito de la confiabilidad?', options: ['Evaluar el comportamiento del sistema exclusivamente bajo su carga nominal esperada (p. 7).', 'Evaluar cómo responderá el sistema informático bajo condiciones anormales (p. 7).', 'Analizar la facilidad de migración del software hacia nuevos sistemas operativos (p. 7).', 'Medir la cantidad exacta de líneas de código duplicadas dentro de los módulos (p. 7).'], correct: 'B' },
-            { id: 92, text: '¿Cuál de los siguientes factores no se menciona explícitamente como una tensión en las pruebas de estrés según la página 7?', options: ['El procesamiento de consultas complejas en lenguajes de programación obsoletos (p. 7).', 'La insuficiencia de memoria y los recursos compartidos de carácter limitado (p. 7).', 'El sometimiento del sistema de software a cargas de carácter extremo (p. 7).', 'La falta de disponibilidad en los servicios periféricos o en el hardware (p. 7).'], correct: 'A' },
-            { id: 93, text: 'En el contexto de Fallas / Recuperación, ¿qué debe asegurar la prueba respecto a los sistemas alternos o de backup?', options: ['Que dupliquen la velocidad de procesamiento del servidor principal de la empresa (p. 8).', 'Que "asuman el control correctamente" sin pérdida de datos o transacciones (p. 8).', 'Que reduzcan la complejidad ciclomática del código de manera automatizada (p. 8).', 'Que envíen alertas por correo electrónico a todos los usuarios del sistema (p. 8).'], correct: 'B' },
-            { id: 94, text: '¿Por qué se afirma en la página 9 que la prueba de recuperación es un "proceso antagónico"?', options: ['Porque requiere la colaboración de equipos externos de auditoría de desarrollo (p. 9).', 'Porque expone la aplicación a condiciones extremas simuladas para causar una falla (p. 9).', 'Coincide en sus objetivos métricos con las pruebas de interfaz gráfica web (p. 9).', 'Contradice los principios básicos del diseño estructurado de bases de datos (p. 9).'], correct: 'B' },
-            { id: 95, text: '¿Qué tipos de fallas específicas se simulan para provocar una caída en las pruebas de recuperación según la página 9?', options: ['Fallas de acoplamiento de clases y nombres incorrectos en variables globales (p. 9).', 'Fallas en entrada-salida de dispositivos, apuntadores inválidos y llaves de BD (p. 9).', 'Fallas de visualización responsive en teléfonos de gama baja y tabletas (p. 9).', 'Fallas en la actualización de la documentación técnica y manuales de usuario (p. 9).'], correct: 'B' },
-            { id: 96, text: 'Tomando en cuenta la tabla de la página 10, ¿cuál es el objetivo exacto asignado a las pruebas de Carga?', options: ['Medir de forma estricta la continuidad en la prestación del servicio (p. 10).', 'Evaluar el comportamiento esperado del sistema bajo parámetros normales (p. 10).', 'Evaluar las respuestas operativas ante ejecuciones de muy larga duración (p. 10).', 'Evaluar la restauración del entorno justo después de un fallo crítico (p. 10).'], correct: 'B' },
-            { id: 97, text: 'Según la tabla de la página 10, ¿qué tipo de prueba tiene como objetivo "Evaluar largas ejecuciones"?', options: ['Prueba de Carga (p. 10).', 'Prueba de Estrés (p. 10).', 'Prueba de Resistencia (Soak) (p. 10).', 'Prueba de Disponibilidad (p. 10).'], correct: 'C' },
-            { id: 98, text: '¿Cómo define el documento el objetivo de las pruebas de Disponibilidad en la tabla resumen?', options: ['Evaluar restauración tras fallos (p. 10).', 'Evaluar comportamiento extremo (p. 10).', 'Medir continuidad del servicio (p. 10).', 'Evaluar largas ejecuciones (p. 10).'], correct: 'C' },
-            { id: 99, text: '¿Cuál es la regla fundamental e indispensable para decidir aplicar pruebas de portabilidad según la página 11?', options: ['Se debe usar solo si el código fuente posee un nivel alto de duplicidad (p. 11).', 'Se debe usar solo si el componente de software se va a mover de un entorno a otro (p. 11).', 'Debe ejecutarse únicamente cuando la métrica de complejidad sea inaceptable (p. 11).', 'Aplica exclusivamente para sistemas que han fallado en las pruebas de estrés (p. 11).'], correct: 'B' },
-            { id: 100, text: 'En las pruebas de portabilidad, ¿a qué se refiere textualmente el término "entorno"?', options: ['A la cultura organizacional y metodologías ágiles del equipo de desarrollo (p. 11).', 'Pasar de un S.O., navegador o versión de base de datos a otra variación (p. 11).', 'El espacio físico y temperatura donde se encuentran alojados los servidores (p. 11).', 'Al nivel de experiencia técnica que poseen los usuarios finales del sistema (p. 11).'], correct: 'B' },
-            { id: 101, text: '¿Cuál de los siguientes no es un ejemplo de portabilidad mencionado en la página 12?', options: ['Software diseñado para ejecutarse en Windows 11 y Linux Ubuntu (p. 12).', 'Aplicaciones diseñadas para ejecutarse en Apple iOS y Google Android (p. 12).', 'Modificación de código para reducir la densidad de líneas duplicadas (p. 12).', 'Instalación y desinstalación de software en Windows y Linux (p. 12).'], correct: 'C' },
-            { id: 102, text: 'Según los ejemplos clásicos de la página 12, ¿con qué navegadores se busca compatibilidad en las pruebas de portabilidad?', options: ['Microsoft Edge, Google Chrome, Mozilla Firefox y Safari (p. 12).', 'Opera Mini, Netscape Navigator, Brave y Internet Explorer (p. 12).', 'Google Chrome, Chromium, Tor Browser y Android Webview (p. 12).', 'Safari, Mozilla Firefox, SeaMonkey y Microsoft Edge Legacy (p. 12).'], correct: 'A' },
-            { id: 103, text: '¿Qué servidores de bases de datos se listan explícitamente en los ejemplos de compatibilidad multiplataforma (página 12)?', options: ['MongoDB, Redis, Cassandra, Neo4j y Firebase (p. 12).', 'MySQL, MariaDB, PostgreSQL, SQL Server y Oracle (p. 12).', 'SQLite, Access, Firebird, CouchDB y DynamoDB (p. 12).', 'SQL Server, Oracle, IBM DB2, Informix y Sybase (p. 12).'], correct: 'B' },
-            { id: 104, text: '¿Qué actividades operativas básicas de gestión de software se mencionan al final de los ejemplos de la página 12?', options: ['Compilación y ofuscación de código en entornos de desarrollo local (p. 12).', 'Instalación y desinstalación de software en sistemas operativos (p. 12).', 'Encriptación y descifrado de credenciales en bases de datos (p. 12).', 'Serialización y deserialización de objetos en entornos distribuidos (p. 12).'], correct: 'B' },
-            { id: 105, text: 'En las "Pruebas a realizar" (página 14), ¿qué elementos específicos se deben validar dentro del Cross-Browser Testing?', options: ['El consumo de memoria RAM y el uso de la unidad central de proceso (p. 14).', 'Los menús, formularios, botones y el proceso completo de compra (p. 14).', 'Los diagramas de arquitectura de software y las métricas de cohesión (p. 14).', 'Los tiempos medios entre fallas y los tiempos medios de reparación (p. 14).'], correct: 'B' },
-            { id: 106, text: '¿Qué se busca verificar mediante la ejecución de pruebas entre dispositivos (Cross-Device Testing)?', options: ['El porcentaje exacto de código fuente que se encuentra duplicado (p. 14).', 'La ejecución en Android e iOS, y diferentes tamaños de pantalla (p. 14).', 'La velocidad de respuesta ante consultas concurrentes de bases de datos (p. 14).', 'La correcta documentación de los anti patrones dentro del software (p. 14).'], correct: 'B' },
-            { id: 107, text: '¿Cuál es la definición exacta de las pruebas de compatibilidad de versiones según la página 14?', options: ['Validar el comportamiento del sistema informático bajo cargas extremas (p. 14).', 'Comprobar el funcionamiento en distintas versiones de navegadores y S.O. (p. 14).', 'Asegurar la disponibilidad ininterrumpida mediante un clúster alterno (p. 14).', 'Medir la facilidad con la que se modifican las variables del sistema (p. 14).'], correct: 'B' },
-            { id: 108, text: 'Según las páginas 14 y 15, ¿cuál es el propósito de las pruebas de instalación y despliegue?', options: ['Analizar las métricas de acoplamiento existentes entre componentes (pp. 14-15).', 'Validar que la aplicación pueda instalarse o ejecutarse en distintos entornos (pp. 14-15).', 'Asegurar que la densidad de comentarios del código esté sobre el 30% (pp. 14-15).', 'Medir la velocidad de recuperación del sistema ante punteros inválidos (pp. 14-15).'], correct: 'B' },
-            { id: 109, text: '¿Qué se busca confirmar de manera puntual en las pruebas de interfaz responsive (página 15)?', options: ['Que el software de servidor responda con rapidez a peticiones HTTP (p. 15).', 'Que la interfaz se adapte adecuadamente a celulares, tablets y PC (p. 15).', 'Que las llaves primarias de las bases de datos estén bien indexadas (p. 15).', 'Que los casos de prueba se mantengan automatizados y ejecutables (p. 15).'], correct: 'B' },
-            { id: 110, text: 'Dentro de las pruebas de integración descritas en la página 15, ¿qué componentes externos deben funcionar correctamente en todos los entornos?', options: ['Las herramientas de análisis estático de código y refactorización (p. 15).', 'Las pasarelas de pago, bases de datos y los servicios externos (p. 15).', 'Los entornos de desarrollo integrado y compiladores multiplataforma (p. 15).', 'Los sistemas de control de versiones y servidores de despliegue (p. 15).'], correct: 'B' },
-            { id: 111, text: 'Con base en la página 16, ¿qué ejemplo ilustra un problema de "Diferencias de visualización"?', options: ['Características específicas de JavaScript que no corren en Edge (p. 16).', 'Una página que se ve bien en Chrome pero desalineada en Firefox (p. 16).', 'Botones o imágenes que aparecen cortados en las pantallas móviles (p. 16).', 'El carrito de compra que falla al procesar el pago con tarjeta (p. 16).'], correct: 'B' },
-            { id: 112, text: '¿A qué categoría de problema corresponde que "algunas características de JavaScript pueden no ser compatibles con ciertos navegadores"?', options: ['Diferencias de visualización (p. 16).', 'Funciones incompatibles (p. 16).', 'Problemas de resolución (p. 16).', 'Errores en el proceso de compra (p. 16).'], correct: 'B' },
-            { id: 113, text: 'Cuando los "botones o imágenes pueden aparecer cortados en dispositivos móviles", ¿ante qué tipo de problema nos encontramos según el texto?', options: ['Errores en el proceso de compra (p. 16).', 'Diferencias de visualización (p. 16).', 'Problemas de resolución (p. 16).', 'Problemas de rendimiento (p. 16).'], correct: 'C' },
-            { id: 114, text: '¿Qué ejemplo puntual describe el documento para la categoría de "Errores en el proceso de compra" (página 16)?', options: ['El retraso excesivo en la carga de imágenes dentro de una PC corporativa (p. 16).', 'El carrito o la pasarela de pago podrían fallar en determinados navegadores (p. 16).', 'La desalineación completa de los menús desplegables en Mozilla Firefox (p. 16).', 'La falta de soporte de estilos avanzados en versiones antiguas de Safari (p. 16).'], correct: 'B' },
-            { id: 115, text: 'De acuerdo con la página 17, ¿cómo se ejemplifica conceptualmente un "Problema de rendimiento"?', options: ['Cuando ciertas fuentes o tipografías de letras no cargan en el navegador (p. 17).', 'La aplicación puede ser rápida en una PC pero lenta en un teléfono móvil (p. 17).', 'Que una característica del sistema funcione en Android pero falle en iOS (p. 17).', 'El bloqueo total del despliegue automatizado en servidores Linux Ubuntu (p. 17).'], correct: 'B' },
-            { id: 116, text: 'El enunciado "algunas funcionalidades pueden funcionar en Android pero presentar errores en iOS" representa un problema de:', options: ['Problemas con archivos o recursos (p. 17).', 'Incompatibilidad con sistemas operativos (p. 17).', 'Problemas de resolución de pantalla (p. 17).', 'Diferencias estéticas de visualización (p. 17).'], correct: 'B' },
-            { id: 117, text: '¿Qué elementos pueden no cargarse adecuadamente en ciertos dispositivos bajo la categoría "Problemas con archivos o recursos"?', options: ['Menús, formularios y botones de acción (p. 17).', 'Fuentes, imágenes o videos (p. 17).', 'Carritos de compra y pasarelas de pago (p. 17).', 'Excepciones de código y bases de datos (p. 17).'], correct: 'B' },
-            { id: 118, text: 'Evaluando la tabla comparativa final (página 18), ¿cuál es la característica exacta que evalúa la Mantenibilidad?', options: ['Funcionamiento correcto (p. 18).', 'Adaptación a entornos (p. 18).', 'Facilidad de cambio (p. 18).', 'Compatibilidad global (p. 18).'], correct: 'C' },
-            { id: 119, text: 'Según la tabla de la página 18, ¿cuáles son las métricas principales asociadas a las pruebas de Confiabilidad?', options: ['Complejidad ciclomática y cohesión (p. 18).', 'MTBF / MTTR (p. 18).', 'Grado de compatibilidad de entornos (p. 18).', 'Densidad de comentarios y duplicidad (p. 18).'], correct: 'B' },
-            { id: 120, text: '¿Cuál es el beneficio directo e inmediato de las pruebas de Portabilidad según la matriz de la página 18?',
-                options: ['Menor costo de mantenimiento (p. 18).', 'Menos fallas en producción (p. 18).', 'Mayor alcance del producto (p. 18).', 'Menor complejidad de clases (p. 18).'], correct: 'C' }
-        ];
+            // Renderizar preguntas
+            function renderQuestions() {
+                container.innerHTML = '';
+                questions.forEach((item, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'question-card';
+                    card.id = `q${idx}`;
 
-        // Estado de respuestas
-        const answers = {};
+                    const qText = document.createElement('div');
+                    qText.className = 'q-text';
+                    qText.textContent = `${idx+1}. ${item.q}`;
+                    card.appendChild(qText);
 
-        // Renderizar preguntas
-        const container = document.getElementById('questions-container');
-        let html = '';
+                    const optionsDiv = document.createElement('div');
+                    optionsDiv.className = 'options';
 
-        questions.forEach((q) => {
-            const num = q.id;
-            const optionsLetters = ['A', 'B', 'C', 'D', 'E'];
-            html += `<div class="question-block" data-question="${num}">`;
-            html += `<div class="q-header"><span class="q-number">P${num}</span><span class="q-text">${q.text}</span></div>`;
-            html += `<div class="options">`;
+                    const letters = ['A', 'B', 'C', 'D'];
+                    item.options.forEach((opt, oi) => {
+                        const optionDiv = document.createElement('div');
+                        optionDiv.className = 'option';
+                        optionDiv.innerHTML = `<span class="letter">${letters[oi]})</span><span>${opt}</span>`;
+                        optionDiv.dataset.idx = idx;
+                        optionDiv.dataset.opt = oi;
 
-            q.options.forEach((optText, optIdx) => {
-                const letter = optionsLetters[optIdx];
-                let extraClass = '';
-                if (letter === q.correct) {
-                    extraClass = 'correct-answer';
-                }
-                if (letter === 'E' && q.isFalseE) {
-                    extraClass = 'false-statement';
-                }
+                        if (answered[idx]) {
+                            optionDiv.classList.add('disabled');
+                            if (oi === item.correct) optionDiv.classList.add('reveal-correct');
+                            if (oi === selected[idx] && oi === item.correct) optionDiv.classList.add('selected-correct');
+                            else if (oi === selected[idx] && oi !== item.correct) optionDiv.classList.add('selected-wrong');
+                            else if (oi !== selected[idx] && oi !== item.correct) optionDiv.classList.add('dimmed');
+                        }
 
-                html += `<div class="option ${extraClass}" data-question="${num}" data-letter="${letter}" onclick="selectOption(${num}, '${letter}')">`;
-                html += `<span class="letter">${letter}.</span>`;
-                html += `<span>${optText}</span>`;
-                html += `</div>`;
-            });
+                        optionDiv.addEventListener('click', function() {
+                            const qIdx = parseInt(this.dataset.idx);
+                            const optIdx = parseInt(this.dataset.opt);
+                            if (answered[qIdx]) return;
+                            selected[qIdx] = optIdx;
+                            renderQuestions();
+                        });
 
-            html += `</div></div>`;
-        });
+                        optionsDiv.appendChild(optionDiv);
+                    });
 
-        container.innerHTML = html;
+                    card.appendChild(optionsDiv);
 
-        // Clave de respuestas
-        const answerGrid = document.getElementById('answer-grid');
-        let answerHtml = '';
-        questions.forEach((q) => {
-            answerHtml += `<div class="answer-item"><strong>P${q.id}</strong> → ${q.correct}</div>`;
-        });
-        answerGrid.innerHTML = answerHtml;
+                    // Feedback
+                    const feedback = document.createElement('div');
+                    feedback.className = 'feedback';
+                    feedback.id = `feedback${idx}`;
+                    card.appendChild(feedback);
 
-        function updateStats() {
-            const total = questions.length;
-            let correct = 0;
-            let wrong = 0;
-            let answered = 0;
-
-            for (const q of questions) {
-                if (answers[q.id]) {
-                    answered++;
-                    if (answers[q.id].isCorrect) {
-                        correct++;
-                    } else {
-                        wrong++;
-                    }
-                }
-            }
-
-            document.getElementById('correctCount').textContent = correct;
-            document.getElementById('wrongCount').textContent = wrong;
-            document.getElementById('pendingCount').textContent = total - answered;
-        }
-
-        window.selectOption = function(questionNum, selectedLetter) {
-            const questionBlock = document.querySelector(`.question-block[data-question="${questionNum}"]`);
-            if (!questionBlock) return;
-
-            const options = questionBlock.querySelectorAll('.option');
-            const qData = questions.find(q => q.id === questionNum);
-            if (!qData) return;
-
-            const correctLetter = qData.correct;
-
-            // Limpiar selecciones anteriores
-            options.forEach(opt => {
-                opt.classList.remove('selected', 'correct-answer', 'wrong-answer', 'show-correct');
-                const badges = opt.querySelectorAll('.badge');
-                badges.forEach(b => b.remove());
-            });
-
-            // Marcar la opción seleccionada
-            const selectedOpt = Array.from(options).find(opt => opt.dataset.letter === selectedLetter);
-            if (!selectedOpt) return;
-
-            const isCorrect = selectedLetter === correctLetter;
-            
-            // Guardar respuesta
-            answers[questionNum] = {
-                selected: selectedLetter,
-                isCorrect: isCorrect
-            };
-
-            // Crear badge para la opción seleccionada
-            const badge = document.createElement('span');
-            badge.className = 'badge';
-            if (isCorrect) {
-                badge.classList.add('result-correct');
-                badge.textContent = '✓ Correcto';
-                selectedOpt.classList.add('selected', 'correct-answer');
-            } else {
-                badge.classList.add('result-wrong');
-                badge.textContent = '✗ Incorrecto';
-                selectedOpt.classList.add('selected', 'wrong-answer');
-                
-                // Mostrar la respuesta correcta
-                options.forEach(opt => {
-                    if (opt.dataset.letter === correctLetter) {
-                        opt.classList.add('show-correct');
-                        const correctBadge = document.createElement('span');
-                        correctBadge.className = 'badge result-correct';
-                        correctBadge.textContent = '✓ Correcta';
-                        opt.querySelector('span:last-child').appendChild(correctBadge);
-                    }
+                    container.appendChild(card);
                 });
             }
 
-            selectedOpt.querySelector('span:last-child').appendChild(badge);
-            updateStats();
-        };
+            // Calificar
+            function gradeQuiz() {
+                let correctCount = 0;
+                let allAnswered = true;
 
-        window.resetSelections = function() {
-            document.querySelectorAll('.option').forEach(opt => {
-                opt.classList.remove('selected', 'correct-answer', 'wrong-answer', 'show-correct');
-                const badges = opt.querySelectorAll('.badge');
-                badges.forEach(b => b.remove());
-            });
-            
-            for (const key in answers) {
-                delete answers[key];
+                questions.forEach((item, idx) => {
+                    const feedback = document.getElementById(`feedback${idx}`);
+                    const card = document.getElementById(`q${idx}`);
+
+                    if (selected[idx] === -1) {
+                        allAnswered = false;
+                        feedback.className = 'feedback show';
+                        feedback.innerHTML = `<span style="color:#a33232;">⚠️ No has seleccionado una respuesta.</span>`;
+                        return;
+                    }
+
+                    answered[idx] = true;
+                    const isCorrect = selected[idx] === item.correct;
+                    if (isCorrect) correctCount++;
+
+                    feedback.className = 'feedback show ' + (isCorrect ? 'correct' : 'wrong');
+                    feedback.innerHTML = `
+                        <strong>${isCorrect ? '✅ Correcto!' : '❌ Incorrecto.'}</strong>
+                        <div class="explanation">${item.explanation}</div>
+                    `;
+
+                    // Actualizar estilos
+                    const options = card.querySelectorAll('.option');
+                    options.forEach((opt, oi) => {
+                        opt.classList.add('disabled');
+                        if (oi === item.correct) opt.classList.add('reveal-correct');
+                        if (oi === selected[idx] && oi === item.correct) opt.classList.add('selected-correct');
+                        else if (oi === selected[idx] && oi !== item.correct) opt.classList.add('selected-wrong');
+                        else if (oi !== selected[idx] && oi !== item.correct) opt.classList.add('dimmed');
+                    });
+                });
+
+                // Mostrar resultados
+                resultBox.classList.add('show');
+                scoreDisplay.textContent = `Calificación: ${correctCount}/${questions.length}`;
+
+                if (correctCount === questions.length) {
+                    resultDetails.textContent = '🎉 ¡Excelente! Dominas los conceptos de pruebas estructurales.';
+                } else if (correctCount >= 3) {
+                    resultDetails.textContent = '👍 Buen trabajo. Revisa los conceptos que fallaste para mejorar.';
+                } else {
+                    resultDetails.textContent = '📖 Te recomendamos repasar los fundamentos de cobertura de sentencia, decisión y camino.';
+                }
+
+                if (!allAnswered) {
+                    resultDetails.textContent += ' (Respondiste todas las preguntas para ver el resultado completo).';
+                }
+
+                document.getElementById('checkBtn').disabled = true;
+                document.getElementById('checkBtn').style.opacity = '0.5';
             }
-            
-            updateStats();
-        };
 
-        updateStats();
-    })();
-</script>
+            // Reiniciar
+            function resetQuiz() {
+                selected = new Array(questions.length).fill(-1);
+                answered = new Array(questions.length).fill(false);
+                resultBox.classList.remove('show');
+                document.getElementById('checkBtn').disabled = false;
+                document.getElementById('checkBtn').style.opacity = '1';
+                renderQuestions();
+            }
 
+            // Event listeners
+            document.getElementById('checkBtn').addEventListener('click', gradeQuiz);
+            document.getElementById('resetBtn').addEventListener('click', resetQuiz);
+
+            // Inicializar
+            renderQuestions();
+        })();
+    </script>
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pruebas Estructurales - Banco de 50 Preguntas</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0efe9;
+            color: #1e2b2a;
+            padding: 24px 16px 60px;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(145deg, #0d5b58, #0a4745);
+            color: white;
+            padding: 30px 28px;
+            border-radius: 20px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 20px rgba(0, 30, 30, 0.15);
+        }
+
+        .header h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .header .sub {
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        /* DASHBOARD */
+        .dashboard {
+            background: white;
+            border-radius: 60px;
+            padding: 14px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 22px;
+            margin-bottom: 30px;
+            border: 1px solid #d6d2c6;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        }
+
+        .dash-item {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #3b4a46;
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+
+        .dash-item strong {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0d2d2a;
+        }
+
+        .dash-score {
+            background: #0d5b58;
+            color: white;
+            padding: 2px 18px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .progress-wrap {
+            flex: 2 1 140px;
+            min-width: 100px;
+            height: 8px;
+            background: #e3dfd5;
+            border-radius: 40px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #d4932b;
+            transition: width 0.3s ease;
+        }
+
+        .reset-btn {
+            background: transparent;
+            border: 1px solid #b8b1a2;
+            border-radius: 40px;
+            padding: 5px 18px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #2d3d3a;
+            cursor: pointer;
+            transition: 0.15s;
+            letter-spacing: 0.3px;
+        }
+
+        .reset-btn:hover {
+            background: #eae6dc;
+            border-color: #948d7e;
+        }
+
+        /* RESULTADOS CLAVE */
+        .key-concepts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .concept-card {
+            background: white;
+            border-radius: 14px;
+            padding: 16px 16px 14px;
+            border-top: 4px solid #0d5b58;
+            border: 1px solid #dbd7cb;
+            border-top-width: 5px;
+        }
+
+        .concept-card h4 {
+            font-size: 0.9rem;
+            color: #0d4a47;
+            margin-bottom: 6px;
+        }
+
+        .concept-card p {
+            font-size: 0.8rem;
+            color: #3d4d49;
+            line-height: 1.4;
+        }
+
+        /* PREGUNTAS */
+        .question-card {
+            background: white;
+            border-radius: 16px;
+            padding: 18px 22px 14px;
+            margin-bottom: 16px;
+            border-left: 5px solid #cdc7b8;
+            transition: border-color 0.2s;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .question-card.correct {
+            border-left-color: #1f7b3a;
+        }
+
+        .question-card.wrong {
+            border-left-color: #b13e3e;
+        }
+
+        .q-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .q-id {
+            background: #eeeae2;
+            padding: 0 14px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #2d4a44;
+            font-family: monospace;
+        }
+
+        .q-status {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 14px;
+            border-radius: 40px;
+            background: #ede9e0;
+            color: #6a6a60;
+        }
+
+        .question-card.correct .q-status {
+            background: #dff0e3;
+            color: #0f572a;
+        }
+
+        .question-card.wrong .q-status {
+            background: #f7e0e0;
+            color: #a33232;
+        }
+
+        .q-text {
+            font-weight: 500;
+            font-size: 0.98rem;
+            margin: 0 0 12px;
+            line-height: 1.45;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            background: #f9f7f2;
+            border: 1px solid #dfdad0;
+            border-radius: 12px;
+            padding: 8px 16px;
+            font-size: 0.88rem;
+            font-weight: 400;
+            color: #1c2b27;
+            cursor: pointer;
+            transition: 0.1s;
+            text-align: left;
+            font-family: inherit;
+            line-height: 1.3;
+        }
+
+        .option-btn:hover:not(.disabled) {
+            background: #f0ece3;
+        }
+
+        .option-btn .letter {
+            font-weight: 600;
+            color: #2f6a64;
+            flex-shrink: 0;
+        }
+
+        .option-btn.selected-correct {
+            background: #e2f3e8;
+            border-color: #1f7b3a;
+        }
+
+        .option-btn.selected-correct .letter {
+            color: #0f572a;
+        }
+
+        .option-btn.selected-wrong {
+            background: #f7e0e0;
+            border-color: #b13e3e;
+        }
+
+        .option-btn.selected-wrong .letter {
+            color: #a33232;
+        }
+
+        .option-btn.reveal-correct {
+            background: #e2f3e8;
+            border-color: #1f7b3a;
+        }
+
+        .option-btn.reveal-correct .letter {
+            color: #0f572a;
+        }
+
+        .option-btn.dimmed {
+            opacity: 0.45;
+        }
+
+        .disabled {
+            cursor: default;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.75rem;
+            text-align: center;
+            color: #6b7a74;
+            border-top: 1px solid #dbd7cb;
+            padding-top: 26px;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.4rem;
+            }
+            .dashboard {
+                border-radius: 30px;
+                padding: 12px 16px;
+                gap: 8px 14px;
+            }
+            .dash-item {
+                font-size: 0.7rem;
+            }
+            .question-card {
+                padding: 14px 14px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="badge">📋 Banco de preguntas · Caja Blanca</div>
+            <h1>Pruebas Estructurales &amp; Flujo de Control</h1>
+            <div class="sub">50 preguntas tipo test con alternativas (A, B, C, D) · Selecciona una opción y obtén retroalimentación inmediata</div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div class="dashboard" id="dashboard">
+            <span class="dash-item">📌 Respondidas <strong id="answeredCount">0</strong>/<span id="totalCount">50</span></span>
+            <span class="dash-item">✅ Correctas <strong id="correctCount">0</strong></span>
+            <span class="dash-item">❌ Incorrectas <strong id="wrongCount">0</strong></span>
+            <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+            <span class="dash-score" id="scoreDisplay">0%</span>
+            <button class="reset-btn" id="resetBtn">↻ Reiniciar</button>
+        </div>
+
+        <!-- CONCEPTOS CLAVE -->
+        <div class="key-concepts">
+            <div class="concept-card">
+                <h4>📊 Grafo Dirigido</h4>
+                <p>Modela la estructura del código mediante nodos (sentencias) y aristas (flujo de control).</p>
+            </div>
+            <div class="concept-card">
+                <h4>📈 Cobertura de Sentencia (C₀)</h4>
+                <p>Ejecutar cada línea al menos una vez. Detecta código muerto.</p>
+            </div>
+            <div class="concept-card">
+                <h4>🔀 Cobertura de Decisión (C₁)</h4>
+                <p>Evalúa cada arista en verdadero y falso. 100% C₁ → 100% C₀.</p>
+            </div>
+            <div class="concept-card">
+                <h4>🔄 Cobertura de Camino</h4>
+                <p>Ejecuta todas las rutas posibles. Muy exhaustiva, pero con explosión combinatoria.</p>
+            </div>
+        </div>
+
+        <!-- CONTENEDOR DE PREGUNTAS -->
+        <div id="questionContainer"></div>
+
+        <div class="footer">Basado en UNTELS · Pruebas de Caja Blanca · Flujo de Control y Cobertura</div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- 50 PREGUNTAS (A, B, C, D) ----------
+            const questions = [
+                { q: "Las pruebas estructurales son comúnmente conocidas como:", o: ["Pruebas de caja negra", "Pruebas de aceptación", "Pruebas de caja blanca", "Pruebas funcionales"], c: 2 },
+                { q: "¿Desde qué perspectiva se realizan las pruebas de caja blanca?", o: ["Del usuario final", "Del desarrollador", "Del cliente comercial", "Del administrador de sistemas"], c: 1 },
+                { q: "¿En qué se centra el diseño de los casos de prueba en las pruebas estructurales?", o: ["En los requerimientos de la interfaz de usuario", "En el comportamiento interno y la estructura del programa", "En los tiempos de respuesta del servidor", "En la documentación técnica del sistema"], c: 1 },
+                { q: "Al examinar la lógica interna mediante caja blanca, ¿qué aspecto NO se considera prioritario en esta técnica?", o: ["La ejecución de sentencias", "Las condiciones verdaderas y falsas", "Los aspectos de rendimiento", "Los caminos del flujo de control"], c: 2 },
+                { q: "¿Cuál es el objetivo mínimo general de la técnica de caja blanca respecto a las sentencias?", o: ["Ejecutar el 50% de las sentencias del código", "Que se ejecuten al menos una vez todas las sentencias del programa", "Probar el programa solo con datos inválidos", "Validar que el código no tenga comentarios"], c: 1 },
+                { q: "¿Por qué suele ser impracticable realizar una prueba exhaustiva en un software real?", o: ["Porque no existen herramientas automatizadas", "Por la imposibilidad de probar todos los caminos de un programa", "Porque los desarrolladores no conocen la estructura", "Porque el código cambia cada segundo"], c: 1 },
+                { q: "¿Cuál de los siguientes NO es un criterio o técnica de caja blanca mencionado en la presentación?", o: ["Prueba de ruta de base", "Prueba de bucle", "Prueba de caja negra aleatoria", "Pruebas de flujo de control"], c: 2 },
+                { q: "¿Qué define exactamente al 'Flujo de Control'?", o: ["El orden de asignación de memoria ram", "La secuencia de eventos (caminos) en la ejecución a través de un componente", "El protocolo de comunicación entre el cliente y el servidor", "La jerarquía de clases en la base de datos"], c: 1 },
+                { q: "En un diagrama de flujo de control, ¿cómo se representa la estructura del código?", o: ["Como una tabla relacional", "Como un árbol binario balanceado", "Como un grafo dirigido", "Como una lista enlazada simple"], c: 2 },
+                { q: "¿Qué representan los 'Nodos' dentro de un grafo de flujo de control?", o: ["Las transferencias de datos externas", "Las sentencias o secuencias de sentencias", "Las variables globales no inicializadas", "Las conexiones de red inalámbrica"], c: 1 },
+                { q: "¿Qué representan las 'Aristas' en el grafo dirigido?", o: ["Los bloques de código muerto", "La transferencia del flujo de control", "Los errores de sintaxis del compilador", "Las funciones recursivas"], c: 1 },
+                { q: "¿Cuál es uno de los principales resultados o beneficios de utilizar diagramas de flujo de control?", o: ["Reducir el tamaño físico del archivo ejecutable", "La visión del conjunto del código de programa y detección de anomalías", "Eliminar la necesidad de escribir documentación", "Mejorar la velocidad de descarga del software"], c: 1 },
+                { q: "¿Cuál es la dificultad asociada a la técnica de Cobertura de Sentencia en comparación con las otras técnicas estructurales?", o: ["Muy Alta", "Media", "Alta", "Baja"], c: 3 },
+                { q: "¿Qué evalúa específicamente la técnica de Cobertura de Decisión?", o: ["Los nodos aislados", "Las ramas o aristas del flujo de control", "Únicamente los bucles anidados", "Las variables matemáticas del programa"], c: 1 },
+                { q: "¿Qué tipo de cantidad de casos de prueba genera la Cobertura de Camino en estructuras complejas?", o: ["Pocos casos", "Cantidad moderada", "Exponencial o muy alta", "Cero casos"], c: 2 },
+                { q: "¿Cómo se define el porcentaje de Cobertura de Sentencia?", o: ["Porcentaje de variables locales utilizadas", "Porcentaje de sentencias ejecutables practicadas por los casos de prueba", "Porcentaje de funciones declaradas públicas", "Porcentaje de comentarios revisados por el líder técnico"], c: 1 },
+                { q: "Además de los programas completos, ¿a qué otros elementos se puede aplicar la Cobertura de Sentencia?", o: ["Solo al sistema operativo base", "A módulos, clases, o elementos de un menú", "Exclusivamente a las bases de datos no relacionales", "Únicamente a los archivos de configuración de red"], c: 1 },
+                { q: "¿Cuál es la fórmula correcta para calcular la Cobertura de Sentencia (C₀)?", o: ["(Número total de sentencias / Número de sentencias ejecutadas) * 100", "(Número de sentencias ejecutadas * Número total de sentencias) / 100", "(Número de sentencias ejecutadas / Número total de sentencias) * 100", "(Número de decisiones / Número total de sentencias) * 100"], c: 2 },
+                { q: "¿Qué es la cobertura de código en el contexto anglosajón según las diapositivas?", o: ["Code clean", "Code coverage", "Code structure", "Path testing"], c: 1 },
+                { q: "Si un programa tiene instrucciones múltiples que solo pueden ejecutarse en una secuencia particular, ¿cómo se combinan en el diagrama?", o: ["Se dividen en múltiples grafos independientes", "Se ignoran para simplificar el gráfico", "Se combinan en un nodo independiente", "Se eliminan por completo del flujo"], c: 2 },
+                { q: "¿Qué gran beneficio aporta el método de Cobertura de Sentencia?", o: ["Diseña automáticamente la interfaz gráfica", "Permite detectar el 'código muerto' (sentencias que nunca se ejecutan)", "Corrige las faltas de ortografía en las cadenas de texto", "Aumenta la memoria RAM disponible del servidor"], c: 1 },
+                { q: "Si hay código muerto en el programa, ¿qué ocurre con el porcentaje de cobertura?", o: ["Se duplica automáticamente", "No se podrá lograr una cobertura del 100%", "Sube directamente al 100% sin importar las pruebas", "El programa arroja un error de compilación inmediato"], c: 1 },
+                { q: "¿Cuál es una desventaja crítica del método de Cobertura de Sentencias?", o: ["Que requiere demasiada capacidad gráfica", "Que las instrucciones faltantes (código requerido no escrito) no pueden ser detectadas", "Que obliga al desarrollador a borrar sus comentarios", "Que es una técnica puramente de caja negra"], c: 1 },
+                { q: "En lugar de enfocarse en los nodos, ¿en qué se centra la Cobertura de Decisión?", o: ["En las variables globales", "En el flujo de control representado por las aristas", "En la velocidad de procesamiento del procesador", "En el número de archivos fuente creados"], c: 1 },
+                { q: "Para cumplir con la Cobertura de Decisión, ¿cuántas veces debe cubrirse cada arista del diagrama de flujo de control?", o: ["Al menos una vez", "Exactamente diez veces", "Únicamente cuando la condición sea falsa", "No es obligatorio cubrirlas todas"], c: 0 },
+                { q: "¿Cuál es el propósito o criterio de salida de la prueba de Cobertura de Decisión (C₁)?", o: ["Validar que el código esté en la nube", "Lograr la cobertura de un porcentaje específico de todas las decisiones", "Medir la cantidad de usuarios concurrentes en la aplicación", "Asegurar que el software no consuma internet"], c: 1 },
+                { q: "¿Cuál es la fórmula para calcular la Cobertura de Decisión (C₁)?", o: ["(Número de decisiones ejecutadas / Número total de decisiones) * 100", "(Número total de aristas + Nodos) * 100", "(Número de sentencias / Número de decisiones) * 100", "(Número de caminos / Número total de ramas) * 100"], c: 0 },
+                { q: "¿Cuál es un sinónimo directo de la Cobertura de Decisión (C₁)?", o: ["Cobertura de clase", "Cobertura de rama (Branch Coverage)", "Cobertura de mutación", "Cobertura de datos"], c: 1 },
+                { q: "Respecto a la relación entre Coberturas, ¿cuál de las siguientes afirmaciones es una Conclusión General verdadera?", o: ["Una cobertura de sentencia del 100% siempre incluye una cobertura de decisión del 100%", "Una cobertura de decisión del 100% siempre incluye una cobertura de sentencia del 100%", "Ambas coberturas son totalmente independientes y no se relacionan", "La cobertura de sentencia es siempre más estricta que la cobertura de decisión"], c: 1 },
+                { q: "¿Cuál de las siguientes es una desventaja de la Cobertura de Decisión?", o: ["No es suficiente para probar condiciones complejas o bucles de forma extensiva", "Genera menos casos de prueba que la cobertura de sentencia", "Es imposible de calcular mediante fórmulas matemáticas", "Requiere acceso físico al servidor principal de producción"], c: 0 },
+                { q: "¿En qué se centra la Cobertura de Camino (Path Coverage)?", o: ["En medir cuántos archivos lee el programa", "En la ejecución de todos los posibles caminos a través de un programa", "En asegurar la compatibilidad con dispositivos móviles", "En contar las líneas de código del diseño frontend"], c: 1 },
+                { q: "¿Qué es un 'Camino' según la definición técnica provista?", o: ["Una función que contiene más de 100 líneas de código", "Una combinación de segmentos de programa (secuencia alternante de nodos y aristas)", "La ruta de instalación del software en el disco duro", "El enlace URL para descargar los componentes de desarrollo"], c: 1 },
+                { q: "Para la Cobertura de Decisión, basta con pasar una vez por un bucle. ¿Qué requiere la Cobertura de Camino respecto a los bucles?", o: ["Ignorar los bucles por completo", "Casos de prueba adicionales para diferentes ejecuciones del bucle (cero veces, una vez, etc.)", "Ejecutar el bucle infinitamente hasta que colapse el sistema", "Reemplazar el bucle por sentencias condicionales simples"], c: 1 },
+                { q: "¿Por qué la Cobertura de Camino del 100% solo se puede lograr en programas muy simples?", o: ["Porque los lenguajes de programación modernos la prohíben", "Porque un solo bucle puede conducir a una explosión de un número indefinido de caminos posibles", "Debido a que no existen computadoras con pantallas lo suficientemente grandes", "Porque los desarrolladores pierden el interés rápidamente"], c: 1 },
+                { q: "¿Cuál es el orden de jerarquía de exhaustividad de las coberturas (de mayor a menor)?", o: ["Sentencia > Decisión > Camino", "Decisión > Sentencia > Camino", "Camino > Decisión > Sentencia", "Sentencia > Camino > Decisión"], c: 2 },
+                { q: "¿Qué tipo de bucle se define como un ciclo normal ('for', 'while') controlado por una condición simple?", o: ["Bucle anidado", "Bucle simple", "Bucle concatenado", "Bucle no estructurado"], c: 1 },
+                { q: "¿Qué caracteriza a un 'Bucle Anidado'?", o: ["Es una serie de bucles colocados uno detrás de otro", "Es básicamente un bucle que se encuentra dentro de otro bucle", "Es un ciclo que nunca llega a ejecutarse por error de sintaxis", "Es un bucle que modifica variables externas de red"], c: 1 },
+                { q: "¿Cuál es la diferencia estructural clave entre un bucle anidado y uno concatenado?", o: ["El anidado está dentro del bucle; el concatenado está después del bucle", "El concatenado requiere bases de datos y el anidado no", "El anidado es de caja negra y el concatenado de caja blanca", "No existe ninguna diferencia; son sinónimos exactos"], c: 0 },
+                { q: "¿Qué es un 'Bucle No Estructurado'?", o: ["Un ciclo que no usa la palabra clave 'for' o 'while'", "La combinación desordenada de bucles anidados y concatenados", "Un bucle que se ejecuta solo los fines de semana", "Una función de flecha recursiva mal optimizada"], c: 1 },
+                { q: "¿Cuál es uno de los objetivos principales de realizar 'Pruebas de Bucle'?", o: ["Cambiar el color de los elementos visuales", "Solucionar el problema de repetición de bucle infinito e identificar problemas de inicialización", "Reducir la cantidad de líneas de código fuente en un 50%", "Asegurar que el programa funcione sin conexión eléctrica"], c: 1 },
+                { q: "¿Qué busca garantizar la Cobertura de Condiciones?", o: ["Que el software se venda bajo términos legales correctos", "Que cada condición individual en una decisión lógica tome un resultado verdadero y otro falso", "Que el usuario acepte los términos de privacidad del sistema", "Que el sistema operativo sea compatible con Windows"], c: 1 },
+                { q: "¿Cuál de los siguientes grados NO pertenece a la cobertura de condiciones según el texto?", o: ["Cobertura de condición simple", "Cobertura de condición múltiple", "Cobertura de condición aleatoria inversa", "Cobertura de condición múltiple mínima"], c: 2 },
+                { q: "¿Qué es el 'Basis Path Testing' (Prueba de ruta base)?", o: ["Un método para validar la velocidad de carga de un servidor web", "Un método de prueba de caja blanca donde los casos de prueba se definen según flujos lógicos independientes", "Un enfoque de caja negra centrado en las pruebas de estrés del hardware", "Una técnica comercial para vender software libre de fallos técnicos"], c: 1 },
+                { q: "¿Cuál es el primer paso indispensable para realizar una prueba de ruta básica?", o: ["Compilar el código en lenguaje ensamblador", "Generar o dibujar el gráfico de flujo de control", "Subir el archivo del proyecto a un repositorio en la nube", "Contratar a un equipo externo de control de calidad"], c: 1 },
+                { q: "¿Qué métrica se calcula en las pruebas de ruta base para determinar el número de caminos independientes?", o: ["Complejidad ciclomática", "Cohesión y acoplamiento lineal", "Líneas de código por segundo", "Densidad de comentarios por clase"], c: 0 },
+                { q: "¿Para qué sirve encontrar el 'conjunto base de caminos'?", o: ["Para eliminar las variables innecesarias del sistema", "Para poder generar los casos de prueba que ejerciten cada camino independiente", "Para reducir la complejidad algorítmica de O(n²) a O(1)", "Para crear de forma automática un manual de usuario interactivo"], c: 1 },
+                { q: "En un ejemplo práctico donde combinamos 'Ruta 1' y 'Ruta 2' para cubrir todas las ramas descubiertas, el objetivo final es:", o: ["Minimizar el uso de memoria RAM", "Lograr una cobertura de sucursal/rama del 100%", "Evitar escribir más código en el futuro cercano", "Cambiar de lenguaje de programación de Python a C++"], c: 1 },
+                { q: "Si un gráfico tiene 7 sucursales en total y una única ruta cubre 5 de ellas, ¿cuál es el porcentaje exacto de cobertura de rama obtenido por esa ruta?", o: ["50%", "100%", "71%", "58.33%"], c: 2 },
+                { q: "En la diapositiva final de actividades, ¿qué tareas se le solicita realizar al estudiante?", o: ["Instalar una base de datos relacional y crear tres tablas", "Buscar 2 ejemplos e identificar cuántos casos de prueba de camino, sentencia y decisión se necesitan para el 100% de cobertura", "Grabar un video explicando la historia del desarrollo de software de caja negra", "Desarrollar una página web completa utilizando código HTML y CSS exclusivamente"], c: 1 },
+                { q: "¿Cuál de las siguientes instituciones preparó y distribuyó este material educativo sobre calidad de software en el año 2021?", o: ["Universidad Nacional Mayor de San Marcos", "Universidad Tecnológica de Lima Sur – UNTELS", "Universidad Nacional de Ingeniería", "Pontificia Universidad Católica del Perú"], c: 1 }
+            ];
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const container = document.getElementById('questionContainer');
+
+            // estado
+            let answered = new Array(questions.length).fill(false);
+            let selected = new Array(questions.length).fill(-1);
+            let correctCount = 0;
+            let answeredCount = 0;
+
+            // DOM refs
+            const answeredSpan = document.getElementById('answeredCount');
+            const totalSpan = document.getElementById('totalCount');
+            const correctSpan = document.getElementById('correctCount');
+            const wrongSpan = document.getElementById('wrongCount');
+            const progressFill = document.getElementById('progressFill');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+
+            function updateStats() {
+                answeredCount = answered.filter(v => v === true).length;
+                const total = questions.length;
+                answeredSpan.textContent = answeredCount;
+                totalSpan.textContent = total;
+                correctSpan.textContent = correctCount;
+                wrongSpan.textContent = answeredCount - correctCount;
+                const pct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+                scoreDisplay.textContent = pct + '%';
+                progressFill.style.width = (answeredCount / total * 100) + '%';
+            }
+
+            function resetAll() {
+                answered = new Array(questions.length).fill(false);
+                selected = new Array(questions.length).fill(-1);
+                correctCount = 0;
+                renderAll();
+                updateStats();
+            }
+
+            function renderAll() {
+                container.innerHTML = '';
+                questions.forEach((item, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'question-card';
+                    if (answered[idx]) {
+                        card.classList.add(selected[idx] === item.c ? 'correct' : 'wrong');
+                    }
+
+                    const header = document.createElement('div');
+                    header.className = 'q-header';
+                    const idSpan = document.createElement('span');
+                    idSpan.className = 'q-id';
+                    idSpan.textContent = `TC-${String(idx+1).padStart(3, '0')}`;
+                    header.appendChild(idSpan);
+
+                    const statusSpan = document.createElement('span');
+                    statusSpan.className = 'q-status';
+                    if (answered[idx]) {
+                        statusSpan.textContent = selected[idx] === item.c ? '✓ Correcta' : '✗ Incorrecta';
+                    } else {
+                        statusSpan.textContent = '— Sin responder';
+                    }
+                    header.appendChild(statusSpan);
+                    card.appendChild(header);
+
+                    const qText = document.createElement('div');
+                    qText.className = 'q-text';
+                    qText.textContent = `${idx+1}. ${item.q}`;
+                    card.appendChild(qText);
+
+                    const optionsDiv = document.createElement('div');
+                    optionsDiv.className = 'options';
+
+                    item.o.forEach((opt, oi) => {
+                        const btn = document.createElement('button');
+                        btn.className = 'option-btn';
+                        btn.innerHTML = `<span class="letter">${letters[oi]})</span><span>${opt}</span>`;
+                        btn.dataset.idx = idx;
+                        btn.dataset.opt = oi;
+
+                        if (answered[idx]) {
+                            btn.classList.add('disabled');
+                            if (oi === item.c) btn.classList.add('reveal-correct');
+                            if (oi === selected[idx] && oi === item.c) btn.classList.add('selected-correct');
+                            else if (oi === selected[idx] && oi !== item.c) btn.classList.add('selected-wrong');
+                            else if (oi !== selected[idx] && oi !== item.c) btn.classList.add('dimmed');
+                        }
+
+                        btn.addEventListener('click', function(e) {
+                            const qIdx = parseInt(this.dataset.idx);
+                            const optIdx = parseInt(this.dataset.opt);
+                            if (answered[qIdx]) return;
+
+                            answered[qIdx] = true;
+                            selected[qIdx] = optIdx;
+                            if (optIdx === questions[qIdx].c) correctCount++;
+
+                            renderAll();
+                            updateStats();
+                        });
+
+                        optionsDiv.appendChild(btn);
+                    });
+
+                    card.appendChild(optionsDiv);
+                    container.appendChild(card);
+                });
+            }
+
+            document.getElementById('resetBtn').addEventListener('click', resetAll);
+
+            totalSpan.textContent = questions.length;
+            renderAll();
+            updateStats();
+        })();
+    </script>
+</body>
+</html>
+
+
+
